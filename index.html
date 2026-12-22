@@ -1,0 +1,3104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F5C54" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>Qamqor — Interactive UI/UX Prototype (Almaty, Kazakhstan)</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F6FAF9',
+            borderSoft: '#E2ECE9',
+            tealPrimary: '#0F5C54',
+            tealHover: '#0B4640',
+            mintSoft: '#E6F4F1',
+            lavender: '#6D5BD0',
+            lavenderSoft: '#F0EEFC',
+            aqiGood: '#16A34A',
+            aqiModerate: '#D97706',
+            aqiUsg: '#EA580C',
+            aqiUnhealthy: '#DC2626',
+            aqiVery: '#7C3AED',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth scrolling */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #EDF3F1;
+      color: #132A27;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    html.dark body {
+      background-color: #080E0D;
+      color: #E6F2F0;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Dark Mode Overrides for seamless compatibility with all existing classes */
+    html.dark .bg-white { background-color: #132220 !important; }
+    html.dark .bg-white\/95 { background-color: rgba(19, 34, 32, 0.95) !important; }
+    html.dark .bg-canvas { background-color: #0C1615 !important; }
+    html.dark .bg-canvas\/80 { background-color: rgba(12, 22, 21, 0.8) !important; }
+    html.dark .bg-\[\#F1F6F5\] { background-color: #1A2D2A !important; }
+    html.dark .bg-\[\#FAF9FE\],
+    html.dark .bg-\[\#F9F8FF\] { background-color: #191729 !important; }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-100 { background-color: #1A2B29 !important; }
+    html.dark .bg-mintSoft { background-color: rgba(20, 184, 166, 0.16) !important; }
+    html.dark .bg-mintSoft\/60,
+    html.dark .bg-mintSoft\/70,
+    html.dark .bg-mintSoft\/50 { background-color: rgba(20, 184, 166, 0.12) !important; }
+    html.dark .bg-lavenderSoft,
+    html.dark .bg-lavenderSoft\/70,
+    html.dark .bg-lavenderSoft\/80 { background-color: rgba(109, 91, 208, 0.18) !important; }
+
+    html.dark .border-borderSoft,
+    html.dark .border-slate-200 { border-color: #213633 !important; }
+
+    html.dark .text-slate-800,
+    html.dark .text-slate-700 { color: #E6F2F0 !important; }
+    html.dark .text-slate-600 { color: #B4CBC7 !important; }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 { color: #83A19C !important; }
+    html.dark .text-tealPrimary { color: #2DD4BF !important; }
+    html.dark .text-lavender { color: #A78BFA !important; }
+
+    html.dark .phone-screen {
+      background: #0C1615;
+      border-color: #213633;
+    }
+    html.dark [data-view="web"] .phone-screen {
+      border-color: #213633;
+      box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Subtle custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBDAD6; border-radius: 999px; }
+    html.dark ::-webkit-scrollbar-thumb { background: #263E3A; }
+
+    /* Realistic smartphone mockup shell */
+    .phone-frame {
+      width: 100%;
+      max-width: 404px;
+      height: 812px;
+      background: #141B1A;
+      border-radius: 48px;
+      padding: 12px;
+      box-shadow:
+        0 28px 65px -15px rgba(15, 92, 84, 0.25),
+        0 0 0 2px #2D3B39,
+        inset 0 0 0 2px #090D0C;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .phone-screen {
+      background: #F6FAF9;
+      border-radius: 38px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Container-based responsive overrides for Mobile View */
+    [data-view="mobile"] .adaptive-grid-2,
+    [data-view="mobile"] .adaptive-grid-3,
+    [data-view="mobile"] .adaptive-grid-12 {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    [data-view="mobile"] .adaptive-col-span-7,
+    [data-view="mobile"] .adaptive-col-span-5,
+    [data-view="mobile"] .adaptive-col-span-8,
+    [data-view="mobile"] .adaptive-col-span-4 {
+      grid-column: span 1 / span 1 !important;
+    }
+    [data-view="mobile"] .adaptive-flex-row {
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+    [data-view="mobile"] .adaptive-pad { padding: 16px !important; }
+    [data-view="mobile"] .adaptive-module-grid,
+    [data-view="mobile"] .adaptive-protection-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    [data-view="mobile"] .web-only-header { display: none !important; }
+
+    [data-view="web"] .mobile-only-chrome { display: none !important; }
+    [data-view="web"] .phone-frame {
+      max-width: 100%;
+      height: auto;
+      min-height: calc(100vh - 96px);
+      background: transparent;
+      border-radius: 24px;
+      padding: 0;
+      box-shadow: none;
+    }
+    [data-view="web"] .phone-screen {
+      border-radius: 24px;
+      border: 1px solid #D9E6E2;
+      box-shadow: 0 12px 35px -10px rgba(15, 92, 84, 0.08);
+      overflow: visible;
+    }
+    [data-view="web"] .screen-scroll-area {
+      overflow-y: visible !important;
+      padding-bottom: 32px !important;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen-animate { animation: fadeSlideUp 0.28s ease-out; }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    .breath-orb {
+      transition: transform 3.8s ease-in-out, background-color 1s ease;
+    }
+
+    @keyframes eqWave {
+      0%, 100% { height: 6px; }
+      50% { height: 18px; }
+    }
+    .wave-bar { animation: eqWave 0.9s infinite ease-in-out; }
+
+    /* ---- Phones: full-screen app layout, touch-friendly targets ---- */
+    @media (max-width: 640px) {
+      #prototype-stage { padding: 8px !important; }
+      .phone-frame {
+        height: calc(100dvh - 150px);
+        min-height: 560px;
+        max-width: 100%;
+        border-radius: 24px;
+        padding: 0;
+        box-shadow: none;
+      }
+      .phone-screen { border-radius: 24px; }
+      #btn-view-mobile span, #btn-view-web span { display: none; }
+      #btn-view-mobile, #btn-view-web, #btn-lang-en, #btn-lang-ru, #btn-dark-mode { min-height: 36px; }
+      #btn-auth-header span { max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #modal-overlay { align-items: flex-end; padding: 0; }
+      #modal-card { max-height: 92vh; border-radius: 24px 24px 0 0; padding: 18px 16px 24px; max-width: 100%; }
+      #toast-box { left: 12px; right: 12px; bottom: 12px; }
+      #toast-box > div { justify-content: center; }
+      button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(15, 92, 84, 0.15); }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #doctor-brief-printable, #doctor-brief-printable * { visibility: visible; }
+      #doctor-brief-printable {
+        position: fixed;
+        inset: 0;
+        background: white;
+        padding: 24px;
+        z-index: 9999;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- TOP PROTOTYPE STUDIO HEADER                                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-borderSoft px-4 lg:px-6 py-3">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand + Subtitle -->
+      <div class="flex items-center gap-3">
+        <button id="btn-mobile-drawer" onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl border border-borderSoft text-tealPrimary hover:bg-mintSoft transition" aria-label="Toggle screens menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <div class="w-10 h-10 rounded-2xl bg-tealPrimary flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none">
+            <path d="M16 3L5.5 7.4V15.3C5.5 22.1 10 27.6 16 29.5C22 27.6 26.5 22.1 26.5 15.3V7.4L16 3Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M9.5 20.5L13.6 14.8L16.5 18.2L19.6 13.5L22.8 20.5" stroke="#99F6E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16" cy="10.2" r="2" fill="#FFFFFF"/>
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-lg tracking-tight text-tealPrimary">Qamqor</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-mintSoft text-tealPrimary">Satbayev Univ. UI/UX</span>
+          </div>
+          <p id="studio-subtitle" class="text-xs text-slate-500">UI/UX Interactive Mockup • 8 Screens • Almaty, Kazakhstan</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Dark Mode + Auth + Device Toggle + EN/RU Toggle -->
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <!-- Dark Mode Toggle -->
+        <button id="btn-dark-mode" onclick="toggleDarkMode()" class="p-2 rounded-xl bg-[#F1F6F5] border border-borderSoft text-slate-600 hover:text-tealPrimary transition" title="Toggle Dark Mode">
+          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg id="icon-sun" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+
+        <!-- Login / Register / Account Button -->
+        <button id="btn-auth-header" onclick="openAuthModal('profile')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-mintSoft border border-tealPrimary/25 text-tealPrimary text-xs font-bold hover:bg-tealPrimary hover:text-white transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          <span id="header-auth-label">Demo User</span>
+        </button>
+
+        <!-- Mobile Mockup vs Full Web View Toggle -->
+        <div class="inline-flex items-center bg-[#F1F6F5] p-1 rounded-xl border border-borderSoft">
+          <button id="btn-view-mobile" onclick="setViewMode('mobile')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-tealPrimary text-white shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>
+            <span data-i18n="viewMobile">Mobile Mockup</span>
+          </button>
+          <button id="btn-view-web" onclick="setViewMode('web')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-tealPrimary">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+            <span data-i18n="viewWeb">Full Web View</span>
+          </button>
+        </div>
+
+        <!-- EN / RU Language Switcher -->
+        <div class="inline-flex items-center bg-[#F1F6F5] p-1 rounded-xl border border-borderSoft">
+          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2 py-1.5 rounded-lg text-xs font-bold transition bg-white text-tealPrimary shadow-sm">EN</button>
+          <button id="btn-lang-ru" onclick="setLanguage('ru')" class="px-2 py-1.5 rounded-lg text-xs font-bold transition text-slate-500 hover:text-tealPrimary">RU</button>
+        </div>
+
+        <!-- Team Attribution Pill -->
+        <div class="hidden xl:flex flex-col text-right border-l border-borderSoft pl-3">
+          <span class="text-[11px] font-semibold text-tealPrimary">Demo Team</span>
+          <span class="text-[10px] text-slate-400">SIW 3–4 • Almaty Health Ecosystem</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN STUDIO WORKSPACE (LEFT 8-SCREEN SIDEBAR + PREVIEW STAGE)         -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 max-w-[1600px] w-full mx-auto flex relative">
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobile-drawer-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+    <!-- LEFT SIDEBAR: 8 APPLICATION SCREENS -->
+    <aside id="screens-sidebar" class="fixed lg:sticky top-[65px] left-0 z-50 lg:z-20 h-[calc(100vh-65px)] w-[290px] shrink-0 bg-white border-r border-borderSoft flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div class="p-4 border-b border-borderSoft flex items-center justify-between">
+        <div>
+          <h2 id="sidebar-heading" class="font-display font-bold text-sm text-slate-800">8 Application Screens</h2>
+          <p id="sidebar-sub" class="text-[11px] text-slate-500 mt-0.5">Click any screen to present</p>
+        </div>
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Screen List Container -->
+      <nav id="sidebar-screen-list" class="flex-1 overflow-y-auto p-3 space-y-1.5"></nav>
+
+      <!-- Live Almaty Data Reference Footer in Sidebar -->
+      <div class="p-3.5 m-3 rounded-2xl bg-canvas border border-borderSoft">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-tealPrimary mb-1">
+          <span>Almaty Telemetry</span>
+          <span class="inline-flex items-center gap-1 text-aqiUsg">
+            <span class="w-1.5 h-1.5 rounded-full bg-aqiUsg animate-pulse"></span>
+            148 US AQI+
+          </span>
+        </div>
+        <p class="text-[10px] text-slate-500 leading-relaxed">
+          Nov 19, 2026 (13:00) • 133 stations • PM2.5 54.6 µg/m³ (10.9× WHO). Damumed + eGov integration concept.
+        </p>
+      </div>
+    </aside>
+
+    <!-- RIGHT PREVIEW CANVAS -->
+    <main id="prototype-stage" data-view="mobile" class="flex-1 p-3 sm:p-6 lg:p-8 flex flex-col items-center justify-start overflow-x-hidden">
+
+      <!-- Quick Screen Strip for Mobile/Tablet Devices -->
+      <div id="top-mobile-pills" class="w-full max-w-4xl flex lg:hidden items-center gap-1.5 overflow-x-auto pb-3 mb-2"></div>
+
+      <!-- Active Screen Presentation Caption -->
+      <div class="w-full max-w-[1160px] flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+        <div class="flex items-center gap-2.5">
+          <span id="stage-screen-badge" class="px-2.5 py-1 rounded-lg bg-tealPrimary text-white font-display font-bold text-xs">01 / 08</span>
+          <h1 id="stage-screen-title" class="font-display font-bold text-base sm:text-lg text-slate-800">Home — Qamqor Hub</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="navigateRelative(-1)" class="px-3 py-1.5 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-slate-600 hover:border-tealPrimary hover:text-tealPrimary transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span data-i18n="prevBtn">Prev</span>
+          </button>
+          <button onclick="navigateRelative(1)" class="px-3 py-1.5 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-slate-600 hover:border-tealPrimary hover:text-tealPrimary transition flex items-center gap-1">
+            <span data-i18n="nextBtn">Next</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- DEVICE / WEB FRAME CONTAINER -->
+      <div class="phone-frame w-full max-w-[1160px]">
+        <div class="phone-screen">
+
+          <!-- REALISTIC SMARTPHONE STATUS BAR -->
+          <div class="mobile-only-chrome bg-canvas px-6 pt-3 pb-2 flex items-center justify-between text-[12px] font-semibold text-slate-800 shrink-0 select-none z-20 border-b border-borderSoft/50">
+            <span class="w-12 tracking-tight">13:00</span>
+            <div class="w-24 h-5 bg-[#111716] rounded-full flex items-center justify-end px-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500/70"></span>
+            </div>
+            <div class="w-16 flex items-center justify-end gap-1.5 text-slate-700">
+              <span class="text-[10px] font-bold">5G</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M2 18h3v-4H2v4zm5 0h3v-7H7v7zm5 0h3V8h-3v10zm5 0h3V4h-3v14z"/></svg>
+              <div class="w-5 h-2.5 border border-slate-700 rounded-[3px] p-[1px] flex items-center">
+                <div class="w-3.5 h-full bg-slate-800 rounded-[1px]"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FULL WEB TOP APP BAR -->
+          <div class="web-only-header bg-white border-b border-borderSoft px-6 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span class="text-sm font-semibold text-slate-800">Qamqor Web Portal • Almaty</span>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-orange-500/10 text-aqiUsg font-semibold border border-orange-500/30">Live: 149 US AQI+ (Satbayev Univ.) • 11°C</span>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-slate-500">
+              <span id="web-sync-status" class="hidden sm:inline">Synced: Damumed &amp; eGov Mobile</span>
+              <button onclick="openAuthModal('profile')" id="web-avatar-badge" class="w-8 h-8 rounded-full bg-mintSoft text-tealPrimary font-bold flex items-center justify-center border border-tealPrimary/20 hover:scale-105 transition">DU</button>
+            </div>
+          </div>
+
+          <!-- SCROLLABLE ACTIVE SCREEN CONTENT -->
+          <div id="screen-content" class="screen-scroll-area flex-1 overflow-y-auto bg-canvas"></div>
+
+          <!-- SMARTPHONE BOTTOM NAVIGATION BAR -->
+          <nav class="mobile-only-chrome bg-white/95 backdrop-blur-md border-t border-borderSoft px-2 py-2 flex items-center justify-around shrink-0 z-20">
+            <button onclick="setScreen(1)" id="bnav-1" class="bnav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-tealPrimary">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
+              <span class="text-[10px] font-semibold">Hub</span>
+            </button>
+            <button onclick="setScreen(2)" id="bnav-2" class="bnav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              <span class="text-[10px] font-semibold">Mind</span>
+            </button>
+            <button onclick="setScreen(3)" id="bnav-3" class="bnav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              <span class="text-[10px] font-semibold">Body</span>
+            </button>
+            <button onclick="setScreen(4)" id="bnav-4" class="bnav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+              <span class="text-[10px] font-semibold">Air</span>
+            </button>
+            <button onclick="setScreen(5)" id="bnav-5" class="bnav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span class="text-[10px] font-semibold">Go</span>
+            </button>
+          </nav>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- REUSABLE GLOBAL MODAL & TOAST NOTIFICATION                            -->
+  <!-- ===================================================================== -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
+    <div id="modal-card" class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-borderSoft p-6 relative screen-animate">
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition" aria-label="Close modal">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-tealPrimary text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-white/10">
+      <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC, DATA & ALL 8 SCREEN RENDERERS                      -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =====================================================================
+       1. INTERNATIONALIZATION (EN / RU) & SCREEN METADATA
+       ===================================================================== */
+    const I18N = {
+      en: {
+        subtitle: 'UI/UX Interactive Mockup • 8 Screens • Almaty, Kazakhstan',
+        viewMobile: 'Mobile Mockup',
+        viewWeb: 'Full Web View',
+        sidebarHeading: '8 Application Screens',
+        sidebarSub: 'Click any screen to present',
+        prevBtn: 'Prev',
+        nextBtn: 'Next',
+        screens: [
+          { id: 1, num: '01', name: 'Home — Qamqor Hub', short: 'Overview & Mood Calendar', tag: 'Hub' },
+          { id: 2, num: '02', name: 'Qamqor Mind', short: 'AI Chat, Breath & Meditation', tag: 'Mind' },
+          { id: 3, num: '03', name: 'Qamqor Body', short: 'Damumed Labs & Booking', tag: 'Body' },
+          { id: 4, num: '04', name: 'Qamqor Air & Weather', short: '133-Station Almaty Map', tag: 'Air' },
+          { id: 5, num: '05', name: 'Qamqor Go', short: 'Clean-Air Spots & Tours', tag: 'Go' },
+          { id: 6, num: '06', name: 'Qamqor Bio-Link', short: 'Mind × Body × Air Engine', tag: 'Bio-Link' },
+          { id: 7, num: '07', name: 'Family & Commute Shield', short: 'Vulnerable Care & Routes', tag: 'Shield' },
+          { id: 8, num: '08', name: 'Habits & Community', short: 'Gamified HLS (ЗОЖ) Hub', tag: 'Habits' }
+        ]
+      },
+      ru: {
+        subtitle: 'Интерактивный UI/UX макет • 8 экранов • Алматы, Казахстан',
+        viewMobile: 'Смартфон',
+        viewWeb: 'Веб-версия',
+        sidebarHeading: '8 экранов приложения',
+        sidebarSub: 'Нажмите для презентации экрана',
+        prevBtn: 'Назад',
+        nextBtn: 'Далее',
+        screens: [
+          { id: 1, num: '01', name: 'Главная — Qamqor Hub', short: 'Обзор дня и календарь', tag: 'Хаб' },
+          { id: 2, num: '02', name: 'Qamqor Mind', short: 'ИИ-чат, дыхание и медитации', tag: 'Mind' },
+          { id: 3, num: '03', name: 'Qamqor Body', short: 'Анализы Damumed и запись', tag: 'Тело' },
+          { id: 4, num: '04', name: 'Qamqor Air & Погода', short: 'Карта 133 станций Алматы', tag: 'Воздух' },
+          { id: 5, num: '05', name: 'Qamqor Go', short: 'Чистые места и эко-туры', tag: 'Куда пойти' },
+          { id: 6, num: '06', name: 'Qamqor Bio-Link', short: 'Связь Психика × Тело × Воздух', tag: 'Bio-Link' },
+          { id: 7, num: '07', name: 'Семья и Маршруты', short: 'Защита уязвимых и проветривание', tag: 'Щит' },
+          { id: 8, num: '08', name: 'Привычки и ЗОЖ', short: 'Геймификация и скрининги', tag: 'ЗОЖ' }
+        ]
+      }
+    };
+
+    const SCREEN_ICONS = {
+      1: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>',
+      2: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>',
+      3: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>',
+      4: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>',
+      5: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>',
+      6: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>',
+      7: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>',
+      8: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>'
+    };
+
+    /* =====================================================================
+       2. AUTHENTIC ALMATY & KAZAKHSTAN DATASETS
+       ===================================================================== */
+    const ALMATY_STATIONS = [
+      { id: 'medeu', name: 'Medeu (Foothills)', aqi: 0, pm25: 0.4, x: 465, y: 315, district: 'Medeu Foothills', category: 'Good', advice: 'Pristine mountain air right now! Ideal for outdoor skating, hiking, and deep breathing.' },
+      { id: 'zvyozdnaya', name: 'Zvyozdnaya Polyana', aqi: 8, pm25: 1.9, x: 220, y: 308, district: 'Bostandyk Foothills', category: 'Good', advice: 'Crisp pine-forest air. Recommended clean-air escape just 35 minutes from central Almaty.' },
+      { id: 'mountainsun', name: 'Mountain Sun', aqi: 58, pm25: 15.2, x: 350, y: 278, district: 'Upper Foothills', category: 'Moderate', advice: 'Moderate foothill air — noticeably cleaner than downtown. Light outdoor exercise is fine.' },
+      { id: 'terrenkur', name: 'Terrenkur Trail', aqi: 103, pm25: 36.2, x: 412, y: 236, district: 'Medeu / Upper', category: 'USG', advice: 'Unhealthy for sensitive groups. Short walks are tolerable, but move above Medeu for clean air.' },
+      { id: 'bostandyk', name: 'Bostandyk District', aqi: 129, pm25: 46.8, x: 205, y: 232, district: 'Bostandyk (Avg 22.1–27.1 µg/m³)', category: 'USG', advice: 'Keep windows closed until the 01:00–10:00 clean-air window. Run HEPA filtration indoors.' },
+      { id: 'satbayev', name: 'Satbayev University', aqi: 149, pm25: 54.6, x: 295, y: 185, district: 'Almaly / Bostandyk Border', category: 'USG', advice: 'Near campus PM2.5 is 10.9× WHO annual limit. Wear an N95 mask walking between buildings and hydrate.' },
+      { id: 'kazhydromet', name: 'Abai–Seifullin (Kazhydromet)', aqi: 155, pm25: 63.1, x: 342, y: 155, district: 'Almaly Center (Avg 30.9–46.8 µg/m³)', category: 'Unhealthy', advice: 'High traffic + smog zone. Avoid outdoor jogging; use Metro or indoor wellness venues today.' },
+      { id: 'alfarabi', name: 'Al-Farabi University', aqi: 156, pm25: 64.8, x: 228, y: 196, district: 'Bostandyk / Al-Farabi Ave', category: 'Unhealthy', advice: 'Unhealthy campus air. Keep dorm/office windows sealed and wait for tomorrow’s wind dispersion.' },
+      { id: 'alatau', name: 'Alatau-IAF', aqi: 165, pm25: 82.0, x: 112, y: 115, district: 'Alatau District (Lower Basin)', category: 'Unhealthy', advice: 'Heavy lower-basin inversion smog. Sensitive groups (asthma, elderly) should stay indoors with HEPA.' },
+      { id: 'malaya', name: 'Malaya Stanitsa', aqi: 171, pm25: 94.2, x: 445, y: 118, district: 'Medeu / Turksib Border', category: 'Unhealthy', advice: 'Solid-fuel heating & basin trap detected. Close windows tightly (75-min indoor infiltration lag).' },
+      { id: 'andkairat', name: 'And Kairat (Peak)', aqi: 210, pm25: 159.8, x: 495, y: 74, district: 'Lower North-East Almaty', category: 'Very Unhealthy', advice: 'Very Unhealthy air alert! Everyone should avoid outdoor exertion, seal windows, and run purifiers.' }
+    ];
+
+    const HOURLY_FORECAST = [
+      { label: 'Nov 19 13:00', short: '13:00', aqi: 148, wind: 5, temp: 11, hum: 46 },
+      { label: 'Nov 19 15:00', short: '15:00', aqi: 132, wind: 5, temp: 11, hum: 47 },
+      { label: 'Nov 19 17:00', short: '17:00', aqi: 109, wind: 2, temp: 10, hum: 48 },
+      { label: 'Nov 19 19:00', short: '19:00', aqi: 90, wind: 1, temp: 10, hum: 43 },
+      { label: 'Nov 19 21:00', short: '21:00', aqi: 69, wind: 1, temp: 9, hum: 41 },
+      { label: 'Nov 19 23:00', short: '23:00', aqi: 56, wind: 1, temp: 10, hum: 39 },
+      { label: 'Nov 20 01:00', short: '01:00', aqi: 37, wind: 1, temp: 10, hum: 35, clean: true },
+      { label: 'Nov 20 03:00', short: '03:00', aqi: 41, wind: 2, temp: 9, hum: 33, clean: true },
+      { label: 'Nov 20 05:00', short: '05:00', aqi: 37, wind: 4, temp: 10, hum: 31, clean: true },
+      { label: 'Nov 20 07:00', short: '07:00', aqi: 37, wind: 12, temp: 8, hum: 45, clean: true },
+      { label: 'Nov 20 08:00', short: '08:00', aqi: 35, wind: 14, temp: 9, hum: 41, clean: true },
+      { label: 'Nov 20 10:00', short: '10:00', aqi: 35, wind: 6, temp: 13, hum: 30, clean: true },
+      { label: 'Nov 20 13:00', short: '13:00', aqi: 53, wind: 9, temp: 14, hum: 33 },
+      { label: 'Nov 20 16:00', short: '16:00', aqi: 56, wind: 4, temp: 12, hum: 40 },
+      { label: 'Nov 20 20:00', short: '20:00', aqi: 59, wind: 3, temp: 11, hum: 38 },
+      { label: 'Nov 21 00:00', short: '00:00', aqi: 62, wind: 1, temp: 10, hum: 37 },
+      { label: 'Nov 21 04:00', short: '04:00', aqi: 66, wind: 2, temp: 9, hum: 37 },
+      { label: 'Nov 21 09:00', short: '09:00', aqi: 59, wind: 3, temp: 11, hum: 39 },
+      { label: 'Nov 21 13:00', short: '13:00', aqi: 55, wind: 5, temp: 15, hum: 34 }
+    ];
+
+    const BIOMARKERS = [
+      {
+        id: 'ferritin',
+        name: 'Ferritin',
+        value: '14',
+        unit: 'ng/mL',
+        status: 'Low',
+        statusColor: 'text-red-600 bg-red-500/10 border-red-500/30',
+        optimal: '30 – 100 ng/mL',
+        date: 'Nov 14, 2026 • Damumed / Invivo',
+        trend: [
+          { month: 'May', val: 32 },
+          { month: 'Aug', val: 21 },
+          { month: 'Nov', val: 14 }
+        ],
+        minScale: 0,
+        maxScale: 50,
+        calmTitle: 'Your iron reserves are running low — very common and very fixable.',
+        calmText: 'Ferritin measures stored iron in your body. At 14 ng/mL (down from 32 in May), your body has less stored iron available to carry oxygen efficiently, which commonly explains afternoon exhaustion, brain fog during university exams, and cold hands.',
+        almatyLink: 'Combined with Almaty’s 149 US AQI+ smog load today, low iron stores can make you feel extra drained.',
+        nextStep: 'Book a quick 15-minute visit with your attached therapist at City Polyclinic #4 to discuss safe iron replenishment and follow-up testing.'
+      },
+      {
+        id: 'vitd',
+        name: '25(OH) Vitamin D',
+        value: '19',
+        unit: 'ng/mL',
+        status: 'Insufficient',
+        statusColor: 'text-amber-600 bg-amber-500/10 border-amber-500/30',
+        optimal: '30 – 60 ng/mL',
+        date: 'Nov 14, 2026 • Damumed / Invivo',
+        trend: [
+          { month: 'May', val: 34 },
+          { month: 'Aug', val: 26 },
+          { month: 'Nov', val: 19 }
+        ],
+        minScale: 0,
+        maxScale: 50,
+        calmTitle: 'Seasonal Vitamin D dip — extremely typical in Almaty winters.',
+        calmText: 'At 19 ng/mL, your Vitamin D is below the 30 ng/mL comfort zone. Vitamin D supports immune defense, bone strength, and mood regulation.',
+        almatyLink: 'Dense winter PM2.5 smog in the Almaty basin blocks solar UV-B rays, accelerating seasonal Vitamin D depletion.',
+        nextStep: 'Ask Dr. Akhmetova about an evidence-based winter Vitamin D3 dosage and try weekend mountain sunlight trips above the inversion layer (Medeu).'
+      },
+      {
+        id: 'hemoglobin',
+        name: 'Hemoglobin',
+        value: '118',
+        unit: 'g/L',
+        status: 'Borderline Low',
+        statusColor: 'text-orange-600 bg-orange-500/10 border-orange-500/30',
+        optimal: '120 – 150 g/L',
+        date: 'Nov 14, 2026 • Damumed CBC',
+        trend: [
+          { month: 'May', val: 126 },
+          { month: 'Aug', val: 121 },
+          { month: 'Nov', val: 118 }
+        ],
+        minScale: 105,
+        maxScale: 140,
+        calmTitle: 'Slightly below the 120 g/L threshold — closely linked to your Ferritin.',
+        calmText: 'Hemoglobin is the protein in red blood cells that carries oxygen. Your gradual dip from 126 to 118 g/L mirrors your declining ferritin reserves and is caught early thanks to preventive tracking.',
+        almatyLink: 'Higher ambient particulate exposure increases cardiovascular oxygen demand—resting and avoiding heavy outdoor smog runs helps.',
+        nextStep: 'Share your 6-month trend via Qamqor Bio-Link’s 1-page Doctor Brief during your polyclinic consultation.'
+      },
+      {
+        id: 'tsh',
+        name: 'TSH (Thyroid)',
+        value: '2.1',
+        unit: 'mIU/L',
+        status: 'Optimal',
+        statusColor: 'text-emerald-600 bg-emerald-500/10 border-emerald-500/30',
+        optimal: '0.4 – 4.0 mIU/L',
+        date: 'Nov 14, 2026 • Damumed / Olymp',
+        trend: [
+          { month: 'May', val: 2.3 },
+          { month: 'Aug', val: 2.0 },
+          { month: 'Nov', val: 2.1 }
+        ],
+        minScale: 0,
+        maxScale: 4.5,
+        calmTitle: 'Reassuring news: your thyroid regulation is steady and balanced.',
+        calmText: 'Your Thyroid-Stimulating Hormone (2.1 mIU/L) sits comfortably right in the middle of the healthy range, which helps rule out hypothyroidism as the main driver of your recent fatigue.',
+        almatyLink: 'No immediate thyroid action needed — recheck annually during your free OSMS preventive screening.',
+        nextStep: 'Maintain balanced iodine intake and keep your yearly screening reminder enabled in Qamqor Habits.'
+      },
+      {
+        id: 'glucose',
+        name: 'Fasting Glucose',
+        value: '4.9',
+        unit: 'mmol/L',
+        status: 'Optimal',
+        statusColor: 'text-emerald-600 bg-emerald-500/10 border-emerald-500/30',
+        optimal: '3.9 – 5.5 mmol/L',
+        date: 'Nov 14, 2026 • Damumed Screening',
+        trend: [
+          { month: 'May', val: 4.8 },
+          { month: 'Aug', val: 5.0 },
+          { month: 'Nov', val: 4.9 }
+        ],
+        minScale: 3.0,
+        maxScale: 6.5,
+        calmTitle: 'Healthy metabolic stability — right on target.',
+        calmText: 'A fasting blood glucose of 4.9 mmol/L indicates healthy insulin sensitivity and steady energy metabolism. Regular tracking aligns with Kazakhstan’s national preventive diabetes screening initiative (+26% early detection).',
+        almatyLink: 'Consistent hydration and walking during clean-air windows keep metabolic markers strong.',
+        nextStep: 'No intervention needed — continue balanced meals and annual OSMS screening.'
+      }
+    ];
+
+    const GO_PLACES = [
+      {
+        id: 'medeu',
+        category: 'clean',
+        title: 'Medeu High-Altitude Skating & Trail',
+        subtitle: 'Pristine mountain air right now',
+        aqi: 0,
+        aqiLabel: '0 US AQI+ • Good',
+        aqiClass: 'bg-emerald-600 text-white',
+        temp: '7°C',
+        time: '28 min drive / Bus #12',
+        price: 'Free Trail / 1,800 KZT Rink',
+        accent: 'from-emerald-700 to-teal-500',
+        illustration: 'mountain',
+        details: 'Located at 1,691m above sea level — well above Almaty’s winter temperature inversion layer. Live IQAir sensor reads 0 US AQI+ while central Almaty is at 148. Ideal for 45–60 minutes of restorative cardio and sunlight.'
+      },
+      {
+        id: 'zvyozdnaya',
+        category: 'clean',
+        title: 'Zvyozdnaya Polyana Foothill Escape',
+        subtitle: 'Quiet pine forest walk',
+        aqi: 8,
+        aqiLabel: '8 US AQI+ • Good',
+        aqiClass: 'bg-emerald-600 text-white',
+        temp: '8°C',
+        time: '35 min from Satbayev Univ.',
+        price: 'Free Access',
+        accent: 'from-teal-700 to-emerald-500',
+        illustration: 'pine',
+        details: 'Peaceful Tian Shan spruce trail along the Bolshaya Almatinka gorge. Great for decompressing from city traffic stress and exam fatigue with ultra-clean 8 AQI+ mountain air.'
+      },
+      {
+        id: 'mountainsun',
+        category: 'clean',
+        title: 'Mountain Sun Eco-Terrace',
+        subtitle: 'Moderate foothill overlook',
+        aqi: 58,
+        aqiLabel: '58 US AQI+ • Moderate',
+        aqiClass: 'bg-amber-500 text-white',
+        temp: '9°C',
+        time: '22 min drive',
+        price: 'Free / Tea Lounge',
+        accent: 'from-amber-600 to-teal-600',
+        illustration: 'sun',
+        details: 'Accessible mid-foothill overlook offering 60% lower particulate exposure than central Abai Avenue. Perfect for a golden-hour walk or herbal tea with friends.'
+      },
+      {
+        id: 'bao-turgen',
+        category: 'tours',
+        title: 'Big Almaty Lake & Turgen Waterfall Tour',
+        subtitle: 'Small-group wellness hike',
+        aqi: 12,
+        aqiLabel: 'Est. 12 AQI+ • Eco-Tour',
+        aqiClass: 'bg-tealPrimary text-white',
+        temp: '5°C',
+        time: 'Saturday 08:00 • Full Day',
+        price: '12,500 KZT',
+        accent: 'from-sky-700 to-teal-600',
+        illustration: 'lake',
+        details: 'Certified Almaty eco-guide, comfortable electric shuttle from Satbayev University / Central Stadium, guided mindful breathing stop overlooking alpine waters, and hot mountain tea included.'
+      },
+      {
+        id: 'kolsai-charyn',
+        category: 'tours',
+        title: 'Kolsai Lakes & Charyn Canyon Recharge',
+        subtitle: 'Digital detox & mountain air',
+        aqi: 10,
+        aqiLabel: 'Clean Regional Air • 2 Days',
+        aqiClass: 'bg-indigo-600 text-white',
+        temp: '6°C',
+        time: 'Sat–Sun • 2-Day Regional Tour',
+        price: '38,000 KZT',
+        accent: 'from-indigo-700 to-purple-600',
+        illustration: 'canyon',
+        details: 'Curated weekend mental-health recharge outside the Almaty smog basin. Includes eco-guesthouse stay in Saty village, Charyn Valley of Castles walk, and Qamqor Habits +50 community points.'
+      },
+      {
+        id: 'museum-cafe',
+        category: 'indoor',
+        title: 'Almaty Museum of Arts + HEPA-Filtered Café',
+        subtitle: 'Indoor safe haven while city is 148 AQI+',
+        aqi: 14,
+        aqiLabel: 'Indoor HEPA ~14 AQI+',
+        aqiClass: 'bg-lavender text-white',
+        temp: '21°C Indoors',
+        time: '12 min • Al-Farabi / Nazarbayev',
+        price: '2,000 KZT Entry',
+        accent: 'from-violet-700 to-indigo-500',
+        illustration: 'museum',
+        details: 'When outdoor Almaty PM2.5 exceeds 50 µg/m³, Qamqor recommends verified indoor spaces equipped with medical-grade HEPA air filtration, warm lighting, and calm cultural ambiance.'
+      }
+    ];
+
+    const FAMILY_PROFILES = {
+      demo: {
+        name: 'Demo User (22 — Me)',
+        district: 'Almaly District (Satbayev Univ.)',
+        condition: 'Low Ferritin (14 ng/mL) • Winter Fatigue',
+        districtPm: '30.9 – 46.8 µg/m³ (Lower/Central Avg)',
+        currentAqi: 149,
+        riskLevel: 'Elevated Sensitivity',
+        riskColor: 'bg-orange-500/15 text-orange-600 border-orange-500/30',
+        tips: [
+          'Avoid outdoor running near Abai Ave today; switch to indoor stretching or wait until 08:00 tomorrow (35 AQI+).',
+          'Wear an N95 mask walking between university buildings during peak 13:00–17:00 smog.',
+          'Take a warm iron-rich lunch (lentils, buckwheat, vitamin C) to support energy.'
+        ]
+      },
+      alikhan: {
+        name: 'Alikhan (9 — Little Brother)',
+        district: 'Turksib District (Lower Almaty)',
+        condition: 'Allergic Asthma • High PM2.5 Vulnerability',
+        districtPm: '30.9 – 46.8 µg/m³ (High-Smog District)',
+        currentAqi: 170,
+        riskLevel: 'High Pediatric Alert',
+        riskColor: 'bg-red-500/15 text-red-600 border-red-500/30',
+        tips: [
+          'Keep bedroom HEPA purifier on Auto/High — outdoor PM2.5 infiltrates Almaty homes within ~75 minutes.',
+          'Confirm reliever inhaler is packed in school backpack; request indoor PE class today.',
+          'Strictly keep windows sealed until the 01:00–10:00 wind-dispersion window (AQI+ drops to 35–46).'
+        ]
+      },
+      amina: {
+        name: 'Amina (62 — Mother)',
+        district: 'Alatau District (Lower Basin)',
+        condition: 'Hypertension Monitoring • OSMS Screening',
+        districtPm: '30.9 – 46.8 µg/m³ (Alatau-IAF 165 AQI+)',
+        currentAqi: 165,
+        riskLevel: 'Cardiovascular Caution',
+        riskColor: 'bg-red-500/15 text-red-600 border-red-500/30',
+        tips: [
+          'Fine particulates (PM2.5) can elevate systolic blood pressure — measure BP this evening and log in Damumed.',
+          'Postpone grocery errands until tomorrow morning (08:00–10:00) when wind hits 14 km/h and AQI drops to 35.',
+          'Next free OSMS cardiovascular screening (eligible up to age 76) is scheduled in 12 days.'
+        ]
+      }
+    };
+
+    const MEDITATION_TRACKS = [
+      {
+        id: 'med-alatau',
+        titleEn: 'Alatau Mountain Air Grounding',
+        titleRu: 'Заземление: горный воздух Алатау',
+        dur: '5 min',
+        descEn: 'Release smog heaviness & visualize crisp pine air at Medeu.',
+        descRu: 'Снятие тяжести от смога и визуализация свежего хвойного воздуха Медеу.',
+        freq: 174
+      },
+      {
+        id: 'med-lab',
+        titleEn: 'Calm Before Lab Results',
+        titleRu: 'Спокойствие перед анализами',
+        dur: '4 min',
+        descEn: 'Soothe health anxiety with gentle body scan & steady exhale.',
+        descRu: 'Снижение тревоги о здоровье через мягкое сканирование тела.',
+        freq: 285
+      },
+      {
+        id: 'med-study',
+        titleEn: 'Exam & Study Reset',
+        titleRu: 'Перезагрузка после учёбы',
+        dur: '6 min',
+        descEn: 'Clear cognitive fog and restore calm focus in 6 minutes.',
+        descRu: 'Очищение от ментальной усталости и восстановление фокуса.',
+        freq: 396
+      }
+    ];
+
+    const AMBIENT_SOUNDS = [
+      { id: 'river', icon: '🏔️', labelEn: 'Bolshaya Almatinka Stream', labelRu: 'Горный ручей Алматинки', baseFreq: 196, chord: [196, 293.66, 392] },
+      { id: 'bowl', icon: '🔔', labelEn: 'Tibetan Singing Bowl (432 Hz)', labelRu: 'Тибетская чаша (432 Гц)', baseFreq: 216, chord: [216, 324, 432] },
+      { id: 'rain', icon: '🌧️', labelEn: 'Warm Evening Rain & Breeze', labelRu: 'Тёплый вечерний дождь', baseFreq: 146.83, chord: [146.83, 220, 293.66] }
+    ];
+
+    /* =====================================================================
+       3. CENTRAL APPLICATION STATE
+       ===================================================================== */
+    const state = {
+      screen: 1,
+      viewMode: 'mobile',
+      lang: 'en',
+      darkMode: false,
+
+      user: {
+        loggedIn: true,
+        name: 'Demo User',
+        fullName: 'Demo User',
+        email: 'demo@example.com',
+        district: 'Almaly (Satbayev Univ.)',
+        iinMasked: '000000******',
+        egovLinked: true
+      },
+
+      moodSelected: null,
+      selectedCalDay: 19,
+      calendarExpanded: false,
+      calendarLogs: {
+        12: { mood: 'good', symptoms: ['Good Sleep'], note: 'Morning walk near Botanical Garden' },
+        14: { mood: 'anxious', symptoms: ['Lab Checkup'], note: 'Damumed blood test at Invivo' },
+        15: { mood: 'calm', symptoms: ['Medeu Air'], note: 'Weekend trip to Medeu (0 AQI+)' },
+        16: { mood: 'tired', symptoms: ['Smog Fatigue', 'Low Energy'], note: 'Heavy haze on Abai Ave' },
+        17: { mood: 'good', symptoms: ['Hydrated 2L'], note: 'Felt focused after study group' },
+        18: { mood: 'drained', symptoms: ['Exam Stress', 'Smog Fatigue'], note: 'Late coding lab + 145 AQI+' },
+        19: { mood: 'tired', symptoms: ['Smog Fatigue'], note: '149 AQI+ near campus' }
+      },
+
+      mindTab: 'breath',
+      chatMessages: [
+        {
+          sender: 'ai',
+          time: '12:58',
+          text: 'Hi Demo User 🌿 I noticed Almaty’s air near Satbayev University is heavy today (149 US AQI+) and your latest Damumed ferritin test came back a bit low. This is a completely private, judgment-free space. How is your mind and energy holding up right now?'
+        }
+      ],
+      breathing: {
+        running: false,
+        mode: 'box',
+        secondsLeft: 180,
+        phaseIndex: 0,
+        phaseElapsed: 0,
+        intervalId: null
+      },
+      activeMeditationId: 'med-alatau',
+      meditationPlaying: false,
+      meditationSeconds: 300,
+      meditationInterval: null,
+      activeSoundId: null,
+      audioCtx: null,
+      audioNodes: [],
+
+      selectedBiomarker: 'ferritin',
+      selectedSlot: 'Tomorrow, 09:30',
+      appointmentBooked: false,
+      selectedStationId: 'satbayev',
+      selectedForecastIdx: 0,
+      goFilter: 'all',
+      selectedFamily: 'demo',
+      ventilationAlertOn: true,
+      selectedRoute: 'clean',
+      habits: [
+        { id: 'h1', label: 'Check morning AQI & ventilation window', pts: 15, done: true },
+        { id: 'h2', label: '3-minute calm breathing in Qamqor Mind', pts: 20, done: true },
+        { id: 'h3', label: 'Hydrate 2.0 L on high-PM2.5 smog day', pts: 15, done: false },
+        { id: 'h4', label: 'Evening walk in clean-air window / Medeu', pts: 25, done: false },
+        { id: 'h5', label: 'Review Ferritin lab & book checkup', pts: 25, done: false }
+      ],
+      screenings: [
+        { id: 's1', name: 'Blood Pressure & Hypertension Check', desc: 'MinHealth RK +13% early detection • Free OSMS', due: 'Due in 12 days', remind: true },
+        { id: 's2', name: 'Fasting Glucose & Diabetes Screening', desc: 'MinHealth RK +26% early detection • Ages up to 76', due: 'Completed Nov 14', remind: false },
+        { id: 's3', name: 'Winter Vitamin D & CBC / Ferritin Follow-Up', desc: 'Recommended 8 weeks after iron replenishment', due: 'Jan 15, 2027', remind: true }
+      ],
+      joinedChallenge: false,
+      claimedPerks: {}
+    };
+
+    /* =====================================================================
+       4. WEB AUDIO ENGINE FOR CALM MEDITATION & AMBIENT MUSIC
+       ===================================================================== */
+    function stopAmbientAudio(silent = false) {
+      if (state.audioNodes && state.audioNodes.length) {
+        state.audioNodes.forEach(node => {
+          try {
+            if (node.stop) node.stop();
+            if (node.disconnect) node.disconnect();
+          } catch (e) {}
+        });
+      }
+      state.audioNodes = [];
+      state.activeSoundId = null;
+      if (!silent && state.screen === 2) renderActiveScreen();
+    }
+
+    function toggleAmbientSound(soundId) {
+      if (state.activeSoundId === soundId) {
+        stopAmbientAudio(false);
+        showToast(state.lang === 'ru' ? 'Музыка остановлена' : 'Ambient sound paused');
+        return;
+      }
+      stopAmbientAudio(true);
+
+      const sound = AMBIENT_SOUNDS.find(s => s.id === soundId);
+      if (!sound) return;
+
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!state.audioCtx) state.audioCtx = new AudioContext();
+        if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+
+        const masterGain = state.audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.001, state.audioCtx.currentTime);
+        masterGain.gain.exponentialRampToValueAtTime(0.06, state.audioCtx.currentTime + 1.2);
+        masterGain.connect(state.audioCtx.destination);
+        state.audioNodes.push(masterGain);
+
+        sound.chord.forEach((freq, i) => {
+          const osc = state.audioCtx.createOscillator();
+          const oscGain = state.audioCtx.createGain();
+          osc.type = i === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, state.audioCtx.currentTime);
+          oscGain.gain.setValueAtTime(i === 0 ? 0.5 : 0.22, state.audioCtx.currentTime);
+          osc.connect(oscGain);
+          oscGain.connect(masterGain);
+          osc.start();
+          state.audioNodes.push(osc, oscGain);
+        });
+      } catch (e) {}
+
+      state.activeSoundId = soundId;
+      renderActiveScreen();
+      showToast((state.lang === 'ru' ? 'Играет: ' : 'Playing: ') + (state.lang === 'ru' ? sound.labelRu : sound.labelEn));
+    }
+
+    /* =====================================================================
+       5. DARK MODE & AUTHENTICATION (LOGIN / REGISTER)
+       ===================================================================== */
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      const html = document.documentElement;
+      const moon = document.getElementById('icon-moon');
+      const sun = document.getElementById('icon-sun');
+
+      if (state.darkMode) {
+        html.classList.add('dark');
+        moon.classList.add('hidden');
+        sun.classList.remove('hidden');
+        showToast(state.lang === 'ru' ? 'Включён тёмный режим' : 'Dark Mode enabled');
+      } else {
+        html.classList.remove('dark');
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+        showToast(state.lang === 'ru' ? 'Включён светлый режим' : 'Light Mode enabled');
+      }
+      renderActiveScreen();
+    }
+
+    function updateAuthHeaderUI() {
+      const lbl = document.getElementById('header-auth-label');
+      const webAvatar = document.getElementById('web-avatar-badge');
+      const ru = state.lang === 'ru';
+      if (state.user.loggedIn) {
+        lbl.textContent = state.user.name;
+        if (webAvatar) webAvatar.textContent = state.user.name.slice(0, 2).toUpperCase();
+      } else {
+        lbl.textContent = ru ? 'Войти' : 'Sign In';
+        if (webAvatar) webAvatar.textContent = '?';
+      }
+    }
+
+    function openAuthModal(tab = 'login') {
+      const ru = state.lang === 'ru';
+      if (state.user.loggedIn && tab === 'profile') {
+        openModal(`
+          <div class="space-y-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-tealPrimary text-white font-display font-extrabold text-xl flex items-center justify-center">
+                ${state.user.name.slice(0, 2).toUpperCase()}
+              </div>
+              <div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 border border-emerald-500/30">eGov & Damumed Verified</span>
+                <h3 class="font-display font-extrabold text-lg text-slate-800 mt-1">${state.user.fullName}</h3>
+                <p class="text-xs text-slate-500">${state.user.email} • ${state.user.district}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div class="p-3 rounded-2xl bg-canvas border border-borderSoft">
+                <span class="text-slate-400 block">${ru ? 'ИИН (защищено)' : 'IIN (Encrypted)'}</span>
+                <strong class="text-slate-800">${state.user.iinMasked}</strong>
+              </div>
+              <div class="p-3 rounded-2xl bg-canvas border border-borderSoft">
+                <span class="text-slate-400 block">${ru ? 'Поликлиника' : 'Polyclinic'}</span>
+                <strong class="text-tealPrimary">City Polyclinic #4</strong>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-mintSoft text-tealPrimary text-xs font-bold hover:bg-tealPrimary hover:text-white transition">
+                ${ru ? 'Сменить аккаунт' : 'Switch Account'}
+              </button>
+              <button onclick="logoutUser()" class="px-4 py-2 rounded-xl bg-red-500/10 text-red-600 text-xs font-bold hover:bg-red-500 hover:text-white transition">
+                ${ru ? 'Выйти' : 'Sign Out'}
+              </button>
+              <button onclick="closeModal()" class="ml-auto px-4 py-2 rounded-xl bg-canvas border border-borderSoft text-xs font-semibold text-slate-600">
+                ${ru ? 'Закрыть' : 'Close'}
+              </button>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      const isRegister = tab === 'register';
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-tealPrimary text-white flex items-center justify-center font-display font-extrabold">Q</div>
+            <div>
+              <h3 class="font-display font-extrabold text-lg text-slate-800">
+                ${isRegister ? (ru ? 'Регистрация в Qamqor' : 'Create Qamqor Account') : (ru ? 'Вход в Qamqor' : 'Sign In to Qamqor')}
+              </h3>
+              <p class="text-xs text-slate-500">${ru ? 'Единый профиль здоровья, ментального баланса и воздуха Алматы' : 'Unified health, mental wellness & Almaty air ecosystem'}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 bg-canvas p-1 rounded-2xl border border-borderSoft">
+            <button onclick="openAuthModal('login')" class="py-2 rounded-xl text-xs font-bold transition ${!isRegister ? 'bg-tealPrimary text-white shadow-xs' : 'text-slate-500'}">
+              ${ru ? 'Вход' : 'Sign In'}
+            </button>
+            <button onclick="openAuthModal('register')" class="py-2 rounded-xl text-xs font-bold transition ${isRegister ? 'bg-tealPrimary text-white shadow-xs' : 'text-slate-500'}">
+              ${ru ? 'Регистрация' : 'Create Account'}
+            </button>
+          </div>
+
+          <form onsubmit="submitAuthForm(event, '${tab}')" class="space-y-3">
+            ${isRegister ? `
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">${ru ? 'Имя и фамилия' : 'Full Name'}</label>
+                <input id="auth-name" type="text" required placeholder="Аяна Байконыр / Demo User K." class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-canvas text-xs focus:outline-none focus:border-tealPrimary" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">${ru ? 'Район Алматы (для точного AQI+)' : 'Almaty District (for hyperlocal AQI+)'}</label>
+                <select id="auth-district" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-canvas text-xs text-slate-700 focus:outline-none focus:border-tealPrimary">
+                  <option value="Almaly (Satbayev Univ.)">Almaly District (Satbayev University)</option>
+                  <option value="Bostandyk District">Bostandyk District</option>
+                  <option value="Medeu District">Medeu District</option>
+                  <option value="Alatau District">Alatau District</option>
+                  <option value="Turksib District">Turksib District</option>
+                </select>
+              </div>
+            ` : ''}
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Email / ${ru ? 'Телефон' : 'Phone'}</label>
+              <input id="auth-email" type="email" required value="demo@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-canvas text-xs focus:outline-none focus:border-tealPrimary" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">${ru ? 'Пароль' : 'Password'}</label>
+              <input id="auth-pass" type="password" required value="••••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-borderSoft bg-canvas text-xs focus:outline-none focus:border-tealPrimary" />
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-tealPrimary hover:bg-tealHover text-white text-xs font-bold shadow-sm transition">
+              ${isRegister ? (ru ? 'Зарегистрироваться и синхронизировать' : 'Create Account & Sync Profile') : (ru ? 'Войти в Qamqor' : 'Sign In to Qamqor')}
+            </button>
+          </form>
+
+          <div class="pt-2 border-t border-borderSoft">
+            <button onclick="quickEgovLogin()" class="w-full py-2.5 rounded-xl bg-mintSoft hover:bg-tealPrimary hover:text-white text-tealPrimary text-xs font-bold transition flex items-center justify-center gap-2">
+              <span>🇰🇿</span>
+              <span>${ru ? 'Быстрый вход через eGov Mobile / Damumed (Face ID)' : 'Quick Biometric Sign-In via eGov Mobile / Damumed'}</span>
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function submitAuthForm(e, mode) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const nameInput = document.getElementById('auth-name');
+      const districtInput = document.getElementById('auth-district');
+
+      const fullName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Demo User';
+      const firstName = fullName.split(' ')[0];
+
+      state.user = {
+        loggedIn: true,
+        name: firstName,
+        fullName: fullName,
+        email: email || 'user@qamqor.kz',
+        district: districtInput ? districtInput.value : state.user.district,
+        iinMasked: '000000******',
+        egovLinked: true
+      };
+      updateAuthHeaderUI();
+      closeModal();
+      renderActiveScreen();
+      showToast((state.lang === 'ru' ? 'Добро пожаловать, ' : 'Welcome back, ') + firstName + '!');
+    }
+
+    function quickEgovLogin() {
+      state.user.loggedIn = true;
+      state.user.name = 'Demo User';
+      state.user.fullName = 'Demo User';
+      updateAuthHeaderUI();
+      closeModal();
+      renderActiveScreen();
+      showToast(state.lang === 'ru' ? 'Вход через eGov Mobile выполнен ✓' : 'Authenticated via eGov Mobile ✓');
+    }
+
+    function logoutUser() {
+      state.user.loggedIn = false;
+      updateAuthHeaderUI();
+      closeModal();
+      renderActiveScreen();
+      showToast(state.lang === 'ru' ? 'Вы вышли из аккаунта' : 'Signed out');
+    }
+
+    /* =====================================================================
+       6. CORE HELPER FUNCTIONS
+       ===================================================================== */
+    function getAqiColor(aqi) {
+      if (aqi <= 50) return '#16A34A';
+      if (aqi <= 100) return '#D97706';
+      if (aqi <= 150) return '#EA580C';
+      if (aqi <= 200) return '#DC2626';
+      return '#7C3AED';
+    }
+
+    function getAqiBgClasses(aqi) {
+      if (aqi <= 50) return 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30';
+      if (aqi <= 100) return 'bg-amber-500/15 text-amber-600 border-amber-500/30';
+      if (aqi <= 150) return 'bg-orange-500/15 text-orange-600 border-orange-500/30';
+      if (aqi <= 200) return 'bg-red-500/15 text-red-600 border-red-500/30';
+      return 'bg-purple-500/15 text-purple-600 border-purple-500/30';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-3');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function openModal(htmlContent) {
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modal-overlay') closeModal();
+    }
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('screens-sidebar');
+      const bd = document.getElementById('mobile-drawer-backdrop');
+      const isOpen = !sb.classList.contains('-translate-x-full');
+      if (isOpen) {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      } else {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      }
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const stage = document.getElementById('prototype-stage');
+      stage.setAttribute('data-view', mode);
+
+      const btnM = document.getElementById('btn-view-mobile');
+      const btnW = document.getElementById('btn-view-web');
+      if (mode === 'mobile') {
+        btnM.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-tealPrimary text-white shadow-sm';
+        btnW.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-tealPrimary';
+      } else {
+        btnW.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-tealPrimary text-white shadow-sm';
+        btnM.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-tealPrimary';
+      }
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      const btnEn = document.getElementById('btn-lang-en');
+      const btnRu = document.getElementById('btn-lang-ru');
+      if (lang === 'en') {
+        btnEn.className = 'px-2 py-1.5 rounded-lg text-xs font-bold transition bg-white text-tealPrimary shadow-sm';
+        btnRu.className = 'px-2 py-1.5 rounded-lg text-xs font-bold transition text-slate-500 hover:text-tealPrimary';
+      } else {
+        btnRu.className = 'px-2 py-1.5 rounded-lg text-xs font-bold transition bg-white text-tealPrimary shadow-sm';
+        btnEn.className = 'px-2 py-1.5 rounded-lg text-xs font-bold transition text-slate-500 hover:text-tealPrimary';
+      }
+
+      const t = I18N[lang];
+      document.getElementById('studio-subtitle').textContent = t.subtitle;
+      document.getElementById('sidebar-heading').textContent = t.sidebarHeading;
+      document.getElementById('sidebar-sub').textContent = t.sidebarSub;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+
+      updateAuthHeaderUI();
+      renderSidebar();
+      renderActiveScreen();
+    }
+
+    function setScreen(screenId, opts = {}) {
+      if (state.screen === 2 && screenId !== 2) {
+        stopBreathingTimer(false);
+        stopMeditationTimer();
+        stopAmbientAudio(true);
+      }
+      if (opts.biomarker) state.selectedBiomarker = opts.biomarker;
+      if (opts.goFilter) state.goFilter = opts.goFilter;
+      state.screen = screenId;
+
+      const sb = document.getElementById('screens-sidebar');
+      if (!sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        toggleMobileSidebar();
+      }
+
+      renderSidebar();
+      renderActiveScreen();
+
+      const scrollArea = document.getElementById('screen-content');
+      if (scrollArea) scrollArea.scrollTop = 0;
+    }
+
+    function navigateRelative(delta) {
+      let next = state.screen + delta;
+      if (next < 1) next = 8;
+      if (next > 8) next = 1;
+      setScreen(next);
+    }
+
+    function renderSidebar() {
+      const t = I18N[state.lang];
+      const list = document.getElementById('sidebar-screen-list');
+      const pills = document.getElementById('top-mobile-pills');
+
+      list.innerHTML = t.screens.map(s => {
+        const active = s.id === state.screen;
+        return `
+          <button onclick="setScreen(${s.id})" class="w-full text-left px-3 py-2.5 rounded-2xl flex items-center gap-3 transition-all ${
+            active
+              ? 'bg-tealPrimary text-white shadow-md shadow-tealPrimary/15'
+              : 'hover:bg-mintSoft/70 text-slate-700'
+          }">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+              active ? 'bg-white/15 text-white' : 'bg-[#F1F6F5] text-tealPrimary'
+            }">
+              ${SCREEN_ICONS[s.id]}
+            </span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold ${active ? 'text-emerald-200' : 'text-slate-400'}">${s.num}</span>
+                <span class="font-display font-bold text-xs truncate">${s.name}</span>
+              </div>
+              <p class="text-[11px] truncate ${active ? 'text-white/80' : 'text-slate-500'}">${s.short}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      pills.innerHTML = t.screens.map(s => {
+        const active = s.id === state.screen;
+        return `
+          <button onclick="setScreen(${s.id})" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+            active ? 'bg-tealPrimary text-white border-tealPrimary' : 'bg-white text-slate-600 border-borderSoft'
+          }">
+            ${s.num}. ${s.tag}
+          </button>
+        `;
+      }).join('');
+
+      const cur = t.screens.find(x => x.id === state.screen);
+      document.getElementById('stage-screen-badge').textContent = `${cur.num} / 08`;
+      document.getElementById('stage-screen-title').textContent = cur.name;
+
+      document.querySelectorAll('.bnav-btn').forEach(btn => {
+        btn.classList.remove('text-tealPrimary', 'bg-mintSoft/70');
+        btn.classList.add('text-slate-400');
+      });
+      const bnav = document.getElementById(`bnav-${state.screen}`);
+      if (bnav) {
+        bnav.classList.remove('text-slate-400');
+        bnav.classList.add('text-tealPrimary', 'bg-mintSoft/70');
+      }
+    }
+
+    /* =====================================================================
+       7. SCREEN 01: HOME — QAMQOR HUB + FLO-STYLE WELLNESS & MOOD CALENDAR
+       ===================================================================== */
+    function renderScreen01() {
+      const ru = state.lang === 'ru';
+      const moods = [
+        { id: 'calm', emoji: '😌', label: ru ? 'Спокойно' : 'Calm', color: 'bg-emerald-500', reply: ru ? 'Отличный баланс! Сохраните этот настрой и запланируйте прогулку в утреннее чистое окно.' : 'Wonderful balance! Protect this calm and enjoy tomorrow’s 35 AQI+ morning window.' },
+        { id: 'good', emoji: '🙂', label: ru ? 'Хорошо' : 'Good', color: 'bg-teal-500', reply: ru ? 'Рады это слышать! Поддерживайте водный баланс сегодня при 149 AQI+.' : 'Glad to hear it! Keep hydrating today while Almaty air sits at 149 AQI+.' },
+        { id: 'tired', emoji: '😮‍💨', label: ru ? 'Усталость' : 'Tired', color: 'bg-amber-500', reply: ru ? 'Это объяснимо: низкий ферритин (14) + смог 149 AQI+ забирают энергию. Поговорим в Qamqor Mind?' : 'That makes complete sense: low Ferritin (14) + 149 AQI+ smog drain energy. Want to decompress in Qamqor Mind?' },
+        { id: 'anxious', emoji: '😟', label: ru ? 'Тревожно' : 'Anxious', color: 'bg-lavender', reply: ru ? 'Вы не одни. Давайте сделаем 3-минутное дыхание или обсудим анализы без стресса в Qamqor Mind.' : 'You’re not alone. Let’s try a 3-min calm breath or unpack your worries gently in Qamqor Mind.' },
+        { id: 'drained', emoji: '🌧️', label: ru ? 'Выгорание' : 'Drained', color: 'bg-rose-500', reply: ru ? 'Серый зимний смог и учёба сильно истощают. Откройте Qamqor Mind — тихое пространство без осуждения.' : 'Gray winter smog and deadlines are heavy. Step into Qamqor Mind — a private, judgment-free space.' }
+      ];
+
+      const symptomTags = ru
+        ? ['Усталость от смога', 'Хороший сон', 'Стресс на учёбе', 'Головная боль', 'Прогулка на Медеу', 'Вода 2Л']
+        : ['Smog Fatigue', 'Good Sleep', 'Exam Stress', 'Headache', 'Medeu Air', 'Hydrated 2L'];
+
+      const activeMood = moods.find(m => m.id === state.moodSelected);
+      const completedHabits = state.habits.filter(h => h.done).length;
+      const resilienceScore = 70 + completedHabits;
+      const dashOffset = 264 - (264 * resilienceScore / 100);
+
+      const quickModules = [
+        { id: 2, title: 'Qamqor Mind', desc: ru ? 'ИИ, дыхание и музыка' : 'AI, Breath & Meditation', bg: 'bg-lavenderSoft text-lavender' },
+        { id: 3, title: 'Qamqor Body', desc: ru ? 'Анализы Damumed' : 'Damumed Labs', bg: 'bg-rose-500/15 text-rose-500' },
+        { id: 4, title: 'Air & Weather', desc: ru ? '133 станции Алматы' : '133 Almaty Stations', bg: 'bg-orange-500/15 text-aqiUsg' },
+        { id: 5, title: 'Qamqor Go', desc: ru ? 'Медеу 0 AQI+ и туры' : 'Medeu 0 AQI+ & Tours', bg: 'bg-emerald-500/15 text-emerald-500' },
+        { id: 6, title: 'Bio-Link AI', desc: ru ? 'Психика × Тело × Воздух' : 'Mind × Body × Air', bg: 'bg-sky-500/15 text-sky-500' },
+        { id: 7, title: 'Family Shield', desc: ru ? 'Семья и маршруты' : 'Care & Clean Routes', bg: 'bg-teal-500/15 text-tealPrimary' },
+        { id: 8, title: 'Habits & ЗОЖ', desc: ru ? 'Челленджи и скрининг' : 'HLS & Screenings', bg: 'bg-amber-500/15 text-amber-500' }
+      ];
+
+      const weekDays = [
+        { day: 15, dow: ru ? 'Вс' : 'Sun' },
+        { day: 16, dow: ru ? 'Пн' : 'Mon' },
+        { day: 17, dow: ru ? 'Вт' : 'Tue' },
+        { day: 18, dow: ru ? 'Ср' : 'Wed' },
+        { day: 19, dow: ru ? 'Чт' : 'Thu', today: true },
+        { day: 20, dow: ru ? 'Пт' : 'Fri' },
+        { day: 21, dow: ru ? 'Сб' : 'Sat' }
+      ];
+      const selectedDayLog = state.calendarLogs[state.selectedCalDay] || { mood: null, symptoms: [] };
+      const getMoodEmoji = (mId) => (moods.find(x => x.id === mId) || {}).emoji || '';
+
+      return `
+        <div class="adaptive-pad p-6 space-y-5 screen-animate">
+          <!-- Hero Greeting + Live Almaty Air Chip -->
+          <div class="bg-gradient-to-br from-tealPrimary via-[#11695F] to-[#177E72] rounded-3xl p-5 text-white shadow-md relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl"></div>
+            <div class="flex flex-wrap items-start justify-between gap-3 relative z-10">
+              <div>
+                <p class="text-xs font-medium text-emerald-100/90">${ru ? 'Четверг, 19 ноября 2026 • 13:00' : 'Thursday, Nov 19, 2026 • 13:00'}</p>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl mt-0.5 tracking-tight">
+                  ${ru ? `Добрый день, ${state.user.loggedIn ? state.user.name : 'Гость'}` : `Good afternoon, ${state.user.loggedIn ? state.user.name : 'Guest'}`}
+                </h2>
+                <p class="text-xs text-emerald-100 mt-1 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+                  ${state.user.district} • Almaty
+                </p>
+              </div>
+              <button onclick="setScreen(4)" class="bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 rounded-2xl px-3.5 py-2 text-left transition">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-orange-400 animate-pulse"></span>
+                  <span class="font-display font-bold text-sm">149 US AQI+</span>
+                  <span class="text-xs text-emerald-100">• 11°C</span>
+                </div>
+                <p class="text-[11px] text-emerald-100/90 mt-0.5">PM2.5 54.6 µg/m³ (10.9× WHO)</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Grid: Daily Resilience Score + Emotional Check-in + Flo-Style Mood Calendar -->
+          <div class="adaptive-grid-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Daily Resilience Score Ring -->
+            <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs flex items-center gap-5">
+              <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(15,92,84,0.14)" stroke-width="9"/>
+                  <circle cx="50" cy="50" r="42" fill="none" stroke="#14B8A6" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="${dashOffset}" style="transition: stroke-dashoffset 0.5s ease;"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="font-display font-extrabold text-2xl text-tealPrimary leading-none">${resilienceScore}</span>
+                  <span class="text-[10px] font-semibold text-slate-400">/ 100</span>
+                </div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display font-bold text-sm text-slate-800">${ru ? 'Индекс устойчивости' : 'Daily Resilience Score'}</h3>
+                  <button onclick="setScreen(6)" class="text-[11px] font-semibold text-tealPrimary hover:underline">Bio-Link →</button>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-0.5 mb-3">${ru ? 'Баланс психики, тела и воздуха' : 'Live Mind × Body × Air balance'}</p>
+                <div class="space-y-2">
+                  <div>
+                    <div class="flex justify-between text-[11px] font-medium"><span class="text-lavender">Mind</span><span class="text-slate-600">74%</span></div>
+                    <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-lavender rounded-full" style="width:74%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] font-medium"><span class="text-rose-500">Body (Damumed)</span><span class="text-slate-600">68%</span></div>
+                    <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-rose-500 rounded-full" style="width:68%"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[11px] font-medium"><span class="text-aqiUsg">Air Protection</span><span class="text-slate-600">73%</span></div>
+                    <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-aqiUsg rounded-full" style="width:73%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Emotional Check-In + Flo-Style Mood & Symptom Calendar -->
+            <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs flex flex-col justify-between space-y-3.5">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <h3 class="font-display font-bold text-sm text-slate-800">
+                    ${ru ? `Настроение и календарь • ${state.selectedCalDay} ноя` : `Mood & Wellness Calendar • Nov ${state.selectedCalDay}`}
+                  </h3>
+                  <button onclick="toggleCalendarExpand()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-lavenderSoft text-lavender hover:opacity-90 transition flex items-center gap-1">
+                    <span>📅</span>
+                    <span>${state.calendarExpanded ? (ru ? 'Свернуть' : 'Week View') : (ru ? 'Весь месяц' : 'Full Calendar')}</span>
+                  </button>
+                </div>
+
+                ${!state.calendarExpanded ? `
+                  <div class="grid grid-cols-7 gap-1.5 my-2.5">
+                    ${weekDays.map(w => {
+                      const isSel = state.selectedCalDay === w.day;
+                      const log = state.calendarLogs[w.day];
+                      const emoji = log && log.mood ? getMoodEmoji(log.mood) : '';
+                      return `
+                        <button onclick="selectCalendarDay(${w.day})" class="flex flex-col items-center py-2 px-1 rounded-2xl border transition ${
+                          isSel
+                            ? 'bg-tealPrimary text-white border-tealPrimary shadow-sm scale-[1.03]'
+                            : 'bg-canvas border-borderSoft text-slate-700 hover:border-tealPrimary/50'
+                        }">
+                          <span class="text-[9px] font-semibold uppercase ${isSel ? 'text-emerald-200' : 'text-slate-400'}">${w.dow}</span>
+                          <span class="font-display font-extrabold text-xs mt-0.5">${w.day}</span>
+                          <span class="h-4 flex items-center justify-center text-xs mt-0.5">
+                            ${emoji ? emoji : (w.today ? '<span class="w-1.5 h-1.5 rounded-full bg-tealPrimary"></span>' : '<span class="w-1 h-1 rounded-full bg-slate-300"></span>')}
+                          </span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : `
+                  <div class="my-2.5 p-3 rounded-2xl bg-canvas border border-borderSoft screen-animate">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="font-display font-bold text-xs text-slate-800">${ru ? 'Ноябрь 2026 • Трекер самочувствия' : 'November 2026 • Mood & Smog Log'}</span>
+                      <span class="text-[10px] text-lavender font-semibold">${Object.keys(state.calendarLogs).length} ${ru ? 'дней отмечено' : 'days logged'}</span>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-bold text-slate-400 mb-1">
+                      <span>${ru?'Вс':'Su'}</span><span>${ru?'Пн':'Mo'}</span><span>${ru?'Вт':'Tu'}</span><span>${ru?'Ср':'We'}</span><span>${ru?'Чт':'Th'}</span><span>${ru?'Пт':'Fr'}</span><span>${ru?'Сб':'Sa'}</span>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1">
+                      ${Array.from({ length: 30 }, (_, i) => i + 1).map(dayNum => {
+                        const isSel = state.selectedCalDay === dayNum;
+                        const log = state.calendarLogs[dayNum];
+                        const emoji = log && log.mood ? getMoodEmoji(log.mood) : '';
+                        const hasSymptoms = log && log.symptoms && log.symptoms.length > 0;
+                        return `
+                          <button onclick="selectCalendarDay(${dayNum})" class="h-10 rounded-xl flex flex-col items-center justify-center border text-[11px] transition relative ${
+                            isSel
+                              ? 'bg-tealPrimary text-white border-tealPrimary font-bold shadow-xs'
+                              : (emoji ? 'bg-lavenderSoft/70 border-lavender/30 text-slate-800 font-semibold' : 'bg-white border-borderSoft text-slate-600 hover:border-tealPrimary/40')
+                          }">
+                            <span class="leading-none text-[10px]">${dayNum}</span>
+                            <span class="text-[11px] leading-none mt-0.5">${emoji || (hasSymptoms ? '•' : '')}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `}
+
+                <div class="grid grid-cols-5 gap-1.5">
+                  ${moods.map(m => {
+                    const isDayMood = selectedDayLog.mood === m.id;
+                    return `
+                      <button onclick="selectMood('${m.id}')" class="flex flex-col items-center py-2 px-1 rounded-2xl border transition ${
+                        isDayMood
+                          ? 'bg-lavenderSoft border-lavender shadow-xs scale-[1.03]'
+                          : 'bg-canvas border-borderSoft hover:border-lavender/50'
+                      }">
+                        <span class="text-xl leading-none">${m.emoji}</span>
+                        <span class="text-[10px] font-semibold mt-1.5 text-slate-700 truncate w-full text-center">${m.label}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                <div class="mt-2.5">
+                  <p class="text-[10px] font-semibold text-slate-400 mb-1.5">
+                    ${ru ? `Отметить факторы за ${state.selectedCalDay} ноября:` : `Log wellness & smog notes for Nov ${state.selectedCalDay}:`}
+                  </p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${symptomTags.map(tag => {
+                      const activeTag = (selectedDayLog.symptoms || []).includes(tag);
+                      return `
+                        <button onclick="toggleDaySymptom('${tag}')" class="px-2.5 py-1 rounded-full text-[10px] font-semibold border transition ${
+                          activeTag
+                            ? 'bg-tealPrimary text-white border-tealPrimary'
+                            : 'bg-canvas text-slate-600 border-borderSoft hover:border-tealPrimary/40'
+                        }">
+                          ${activeTag ? '✓ ' : '+ '}${tag}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              </div>
+
+              ${activeMood ? `
+                <div class="p-3 rounded-2xl bg-lavenderSoft/80 border border-lavender/20 flex items-start justify-between gap-2 screen-animate">
+                  <p class="text-xs text-slate-700 leading-relaxed">${activeMood.reply}</p>
+                  <button onclick="setScreen(2)" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-lavender text-white text-[11px] font-semibold hover:opacity-90 transition">
+                    ${ru ? 'Чат' : 'Talk'} →
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Priority Care Cards -->
+          <div>
+            <h3 class="font-display font-bold text-sm text-slate-800 mb-2.5 px-1">${ru ? 'Приоритетная забота сегодня' : 'Priority Care Today'}</h3>
+            <div class="adaptive-grid-3 grid grid-cols-1 md:grid-cols-3 gap-3">
+              <button onclick="setScreen(3, {biomarker: 'ferritin'})" class="text-left bg-white hover:border-rose-400 rounded-2xl p-4 border border-borderSoft shadow-xs transition group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-500 border border-rose-500/30">Damumed Alert</span>
+                  <span class="text-xs font-bold text-rose-500 group-hover:translate-x-0.5 transition">→</span>
+                </div>
+                <p class="font-display font-bold text-sm text-slate-800">Ferritin 14 ng/mL (Low)</p>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">${ru ? 'Спокойная расшифровка ИИ + запись к терапевту в Поликлинику №4' : 'Calm plain-language explanation + 2-tap Polyclinic #4 booking'}</p>
+              </button>
+
+              <button onclick="setScreen(5, {goFilter: 'clean'})" class="text-left bg-white hover:border-emerald-400 rounded-2xl p-4 border border-borderSoft shadow-xs transition group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">Clean-Air Escape</span>
+                  <span class="text-xs font-bold text-emerald-500 group-hover:translate-x-0.5 transition">→</span>
+                </div>
+                <p class="font-display font-bold text-sm text-slate-800">Medeu: 0 US AQI+ (28 min)</p>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">${ru ? 'Идеальный горный воздух прямо сейчас выше слоя инверсии' : 'Pristine mountain air right now above Almaty’s inversion layer'}</p>
+              </button>
+
+              <button onclick="setScreen(7)" class="text-left bg-white hover:border-tealPrimary/50 rounded-2xl p-4 border border-borderSoft shadow-xs transition group">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-mintSoft text-tealPrimary border border-tealPrimary/20">Smart Ventilation</span>
+                  <span class="text-xs font-bold text-tealPrimary group-hover:translate-x-0.5 transition">→</span>
+                </div>
+                <p class="font-display font-bold text-sm text-slate-800">01:00–10:00 Tomorrow</p>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">${ru ? 'Ветер 14 км/ч снизит AQI+ до 35 — безопасное окно проветривания' : 'Wind surge (14 km/h) drops AQI+ to 35 — safe window to open windows'}</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick-Access 7-Module Grid -->
+          <div>
+            <h3 class="font-display font-bold text-sm text-slate-800 mb-2.5 px-1">${ru ? 'Все 7 модулей экосистемы Qamqor' : 'Explore All 7 Qamqor Modules'}</h3>
+            <div class="adaptive-module-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+              ${quickModules.map(m => `
+                <button onclick="setScreen(${m.id})" class="bg-white rounded-2xl p-3.5 border border-borderSoft hover:border-tealPrimary/40 hover:shadow-sm transition text-left flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl ${m.bg} flex items-center justify-center shrink-0">
+                    ${SCREEN_ICONS[m.id]}
+                  </span>
+                  <div class="min-w-0">
+                    <p class="font-display font-bold text-xs text-slate-800 truncate">${m.title}</p>
+                    <p class="text-[11px] text-slate-500 truncate">${m.desc}</p>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectCalendarDay(day) {
+      state.selectedCalDay = day;
+      const existing = state.calendarLogs[day];
+      state.moodSelected = existing ? existing.mood : null;
+      renderActiveScreen();
+    }
+
+    function toggleCalendarExpand() {
+      state.calendarExpanded = !state.calendarExpanded;
+      renderActiveScreen();
+    }
+
+    function selectMood(moodId) {
+      state.moodSelected = moodId;
+      if (!state.calendarLogs[state.selectedCalDay]) {
+        state.calendarLogs[state.selectedCalDay] = { mood: moodId, symptoms: [] };
+      } else {
+        state.calendarLogs[state.selectedCalDay].mood = moodId;
+      }
+      renderActiveScreen();
+      showToast(state.lang === 'ru' ? `Настроение сохранено за ${state.selectedCalDay} ноября` : `Mood logged for Nov ${state.selectedCalDay}`);
+    }
+
+    function toggleDaySymptom(tag) {
+      if (!state.calendarLogs[state.selectedCalDay]) {
+        state.calendarLogs[state.selectedCalDay] = { mood: null, symptoms: [] };
+      }
+      const list = state.calendarLogs[state.selectedCalDay].symptoms;
+      const idx = list.indexOf(tag);
+      if (idx > -1) list.splice(idx, 1);
+      else list.push(tag);
+      renderActiveScreen();
+    }
+
+    /* =====================================================================
+       8. SCREEN 02: QAMQOR MIND (AI CHAT + BREATH + MEDITATION + AMBIENT MUSIC)
+       ===================================================================== */
+    function renderScreen02() {
+      const ru = state.lang === 'ru';
+      const prompts = [
+        'I feel anxious about my low ferritin test',
+        'Winter smog makes me feel drained',
+        'Exam burnout — help me breathe',
+        'Just want to vent about traffic & stress'
+      ];
+
+      const mins = String(Math.floor(state.breathing.secondsLeft / 60)).padStart(2, '0');
+      const secs = String(state.breathing.secondsLeft % 60).padStart(2, '0');
+      const breathPhaseLabel = getBreathPhaseLabel();
+
+      const activeMed = MEDITATION_TRACKS.find(m => m.id === state.activeMeditationId) || MEDITATION_TRACKS[0];
+      const medMins = String(Math.floor(state.meditationSeconds / 60)).padStart(2, '0');
+      const medSecs = String(state.meditationSeconds % 60).padStart(2, '0');
+
+      return `
+        <div class="adaptive-pad p-6 space-y-4 screen-animate">
+          <!-- Stigma-Free Banner -->
+          <div class="bg-gradient-to-r from-[#5D4BC4] to-[#7D6CE0] rounded-3xl p-5 text-white shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold mb-2">
+                  <span>🔒</span>
+                  <span>Private • Judgment-Free • KZ / RU / EN</span>
+                </div>
+                <h2 class="font-display font-extrabold text-xl">Qamqor Mind</h2>
+                <p class="text-xs text-indigo-100 mt-1 max-w-xl">
+                  ${ru ? 'Бережная ИИ-поддержка, дыхательные практики, медитации и звуки природы для снятия тревоги.' : 'CBT-informed empathetic companion, guided breathing, meditations & calming ambient soundscapes.'}
+                </p>
+              </div>
+              <button onclick="openCrisisModal()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold transition">
+                ${ru ? 'Живой психолог / 111' : 'Human Support / 111'}
+              </button>
+            </div>
+          </div>
+
+          <!-- Layout: Chat Panel + Somatic Breath / Meditation / Music Studio -->
+          <div class="adaptive-grid-12 grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+            <!-- Left/Main: Interactive Chat Stream -->
+            <div class="adaptive-col-span-7 lg:col-span-7 bg-white rounded-3xl border border-borderSoft shadow-xs flex flex-col overflow-hidden min-h-[450px]">
+              <div class="px-4 py-3 border-b border-borderSoft flex items-center justify-between bg-[#FAF9FE]">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full bg-lavender text-white flex items-center justify-center font-bold text-xs">QM</div>
+                  <div>
+                    <p class="font-display font-bold text-xs text-slate-800">Qamqor AI Listener</p>
+                    <p class="text-[10px] text-emerald-500 font-medium flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Active • CBT Reflection Mode</p>
+                  </div>
+                </div>
+                <button onclick="resetChat()" class="text-[11px] font-semibold text-slate-400 hover:text-lavender transition">${ru ? 'Очистить' : 'Reset'}</button>
+              </div>
+
+              <!-- Messages Feed -->
+              <div id="mind-chat-feed" class="flex-1 p-4 space-y-3 overflow-y-auto max-h-[340px]">
+                ${state.chatMessages.map(msg => `
+                  <div class="flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}">
+                    <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                      msg.sender === 'user'
+                        ? 'bg-tealPrimary text-white rounded-br-sm'
+                        : 'bg-lavenderSoft/70 text-slate-800 border border-lavender/20 rounded-bl-sm'
+                    }">
+                      <p>${msg.text}</p>
+                      ${msg.action ? `
+                        <button onclick="${msg.action.fn}" class="mt-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white text-lavender font-semibold text-[11px] border border-lavender/20 hover:bg-lavender hover:text-white transition">
+                          ${msg.action.label} →
+                        </button>
+                      ` : ''}
+                      <span class="block text-[9px] mt-1 ${msg.sender === 'user' ? 'text-emerald-200 text-right' : 'text-slate-400'}">${msg.time}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Quick Prompt Chips -->
+              <div class="px-4 py-2.5 bg-canvas/80 border-t border-borderSoft">
+                <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">${ru ? 'Быстрые темы' : 'Quick Prompts'}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${prompts.map(p => `
+                    <button onclick="sendMindMessage('${p.replace(/'/g, "\'")}')" class="text-[11px] font-medium px-2.5 py-1.5 rounded-xl bg-white border border-borderSoft text-slate-700 hover:border-lavender hover:text-lavender transition">
+                      ${p}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Input Bar -->
+              <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-borderSoft flex items-center gap-2">
+                <input id="mind-chat-input" type="text" placeholder="${ru ? 'Поделитесь мыслями или переживаниями...' : 'Share how you feel or ask about stress...'}" class="flex-1 bg-canvas border border-borderSoft rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-lavender" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-lavender hover:opacity-90 text-white text-xs font-semibold transition shrink-0">
+                  ${ru ? 'Отправить' : 'Send'}
+                </button>
+              </form>
+            </div>
+
+            <!-- Right: Breath + Meditation + Ambient Music Studio -->
+            <div class="adaptive-col-span-5 lg:col-span-5 bg-white rounded-3xl p-5 border border-borderSoft shadow-xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-lavender">Somatic & Audio Studio</span>
+                  ${state.activeSoundId ? `
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 text-[10px] font-bold">
+                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span> Audio On
+                    </span>
+                  ` : ''}
+                </div>
+
+                <!-- 3-Way Tab Switcher: Breath | Meditation | Music -->
+                <div class="mt-2 grid grid-cols-3 bg-canvas p-1 rounded-2xl border border-borderSoft">
+                  <button onclick="setMindTab('breath')" class="py-1.5 rounded-xl text-[11px] font-bold transition ${state.mindTab === 'breath' ? 'bg-lavender text-white shadow-xs' : 'text-slate-500 hover:text-lavender'}">
+                    🫁 ${ru ? 'Дыхание' : 'Breath'}
+                  </button>
+                  <button onclick="setMindTab('meditation')" class="py-1.5 rounded-xl text-[11px] font-bold transition ${state.mindTab === 'meditation' ? 'bg-lavender text-white shadow-xs' : 'text-slate-500 hover:text-lavender'}">
+                    🧘 ${ru ? 'Медитация' : 'Meditation'}
+                  </button>
+                  <button onclick="setMindTab('music')" class="py-1.5 rounded-xl text-[11px] font-bold transition ${state.mindTab === 'music' ? 'bg-lavender text-white shadow-xs' : 'text-slate-500 hover:text-lavender'}">
+                    🎵 ${ru ? 'Музыка' : 'Music'}
+                  </button>
+                </div>
+              </div>
+
+              <!-- TAB 1: BREATHING -->
+              ${state.mindTab === 'breath' ? `
+                <div class="flex flex-col items-center text-center my-3 screen-animate">
+                  <div class="inline-flex bg-canvas p-1 rounded-xl border border-borderSoft">
+                    <button onclick="setBreathMode('box')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${state.breathing.mode === 'box' ? 'bg-tealPrimary text-white shadow-xs' : 'text-slate-500'}">Box (4-4-4-4)</button>
+                    <button onclick="setBreathMode('478')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${state.breathing.mode === '478' ? 'bg-tealPrimary text-white shadow-xs' : 'text-slate-500'}">Calm (4-7-8)</button>
+                  </div>
+
+                  <div class="my-5 relative w-36 h-36 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full bg-lavenderSoft/70 border border-lavender/20"></div>
+                    <div id="breath-orb" class="breath-orb w-20 h-20 rounded-full bg-gradient-to-br from-lavender to-tealPrimary flex flex-col items-center justify-center text-white shadow-lg" style="transform: scale(${getBreathScale()});">
+                      <span id="breath-phase-text" class="font-display font-bold text-xs">${breathPhaseLabel}</span>
+                      <span id="breath-countdown" class="text-[11px] text-white/85 mt-0.5">${mins}:${secs}</span>
+                    </div>
+                  </div>
+
+                  <div class="w-full space-y-2">
+                    <div class="flex items-center justify-center gap-2">
+                      <button onclick="toggleBreathingTimer()" class="flex-1 py-2.5 rounded-xl bg-tealPrimary hover:bg-tealHover text-white text-xs font-semibold transition">
+                        ${state.breathing.running ? (ru ? 'Пауза' : 'Pause') : (ru ? 'Начать дыхание' : 'Start Session')}
+                      </button>
+                      <button onclick="stopBreathingTimer(true)" class="px-3 py-2.5 rounded-xl bg-canvas border border-borderSoft text-slate-600 text-xs font-semibold hover:opacity-80 transition">
+                        ${ru ? 'Сброс' : 'Reset'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- TAB 2: GUIDED MEDITATION -->
+              ${state.mindTab === 'meditation' ? `
+                <div class="space-y-3 my-3 screen-animate">
+                  <div class="p-3.5 rounded-2xl bg-gradient-to-br from-lavender/15 to-tealPrimary/15 border border-lavender/25">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-bold uppercase text-lavender">${ru ? 'Активная сессия' : 'Guided Session'}</span>
+                      <span id="meditation-timer-display" class="font-display font-extrabold text-sm text-tealPrimary">${medMins}:${medSecs}</span>
+                    </div>
+                    <p class="font-display font-bold text-sm text-slate-800 mt-1">${ru ? activeMed.titleRu : activeMed.titleEn}</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">${ru ? activeMed.descRu : activeMed.descEn}</p>
+                    <div class="flex items-center gap-2 mt-3">
+                      <button onclick="toggleMeditation()" class="flex-1 py-2 rounded-xl bg-lavender hover:opacity-90 text-white text-xs font-bold transition">
+                        ${state.meditationPlaying ? (ru ? '⏸ Пауза' : '⏸ Pause Meditation') : (ru ? '▶ Начать медитацию' : '▶ Start Meditation')}
+                      </button>
+                      <button onclick="toggleAmbientSound('bowl')" class="px-3 py-2 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-tealPrimary" title="Toggle Singing Bowl">
+                        🔔
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="space-y-1.5">
+                    ${MEDITATION_TRACKS.map(tr => `
+                      <button onclick="selectMeditation('${tr.id}')" class="w-full text-left p-2.5 rounded-xl border flex items-center justify-between transition ${
+                        tr.id === state.activeMeditationId ? 'bg-lavenderSoft border-lavender' : 'bg-canvas border-borderSoft hover:border-lavender/40'
+                      }">
+                        <div class="min-w-0 pr-2">
+                          <p class="font-display font-bold text-xs text-slate-800 truncate">${ru ? tr.titleRu : tr.titleEn}</p>
+                          <p class="text-[10px] text-slate-500 truncate">${ru ? tr.descRu : tr.descEn}</p>
+                        </div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-white text-lavender shrink-0">${tr.dur}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- TAB 3: CALMING MUSIC & ALMATY NATURE SOUNDSCAPES -->
+              ${state.mindTab === 'music' ? `
+                <div class="space-y-2.5 my-3 screen-animate">
+                  <p class="text-[11px] text-slate-500">
+                    ${ru ? 'Включите мягкий звуковой фон во время дыхания, медитации или учёбы:' : 'Play calming harmonic soundscapes during breathing, meditation, or study:'}
+                  </p>
+                  ${AMBIENT_SOUNDS.map(snd => {
+                    const playing = state.activeSoundId === snd.id;
+                    return `
+                      <button onclick="toggleAmbientSound('${snd.id}')" class="w-full text-left p-3 rounded-2xl border flex items-center justify-between transition ${
+                        playing ? 'bg-tealPrimary text-white border-tealPrimary shadow-sm' : 'bg-canvas border-borderSoft text-slate-800 hover:border-tealPrimary/50'
+                      }">
+                        <div class="flex items-center gap-3">
+                          <span class="text-lg">${snd.icon}</span>
+                          <div>
+                            <p class="font-display font-bold text-xs">${ru ? snd.labelRu : snd.labelEn}</p>
+                            <p class="text-[10px] ${playing ? 'text-emerald-200' : 'text-slate-400'}">${playing ? (ru ? 'Воспроизводится...' : 'Now Playing (Web Audio)...') : '432 Hz Calming Resonance'}</p>
+                          </div>
+                        </div>
+                        ${playing ? `
+                          <div class="flex items-end gap-0.5 h-5 px-1">
+                            <span class="w-1 bg-emerald-300 rounded-full wave-bar" style="animation-delay:0s"></span>
+                            <span class="w-1 bg-emerald-300 rounded-full wave-bar" style="animation-delay:0.2s"></span>
+                            <span class="w-1 bg-emerald-300 rounded-full wave-bar" style="animation-delay:0.4s"></span>
+                          </div>
+                        ` : `
+                          <span class="w-7 h-7 rounded-full bg-white text-tealPrimary flex items-center justify-center text-xs font-bold shadow-2xs">▶</span>
+                        `}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+
+              <!-- Bottom Quick Ambient Bar inside Somatic Studio -->
+              <div class="pt-2.5 border-t border-borderSoft flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">${ru ? 'Фоновая музыка:' : 'Background audio:'}</span>
+                <button onclick="toggleAmbientSound('bowl')" class="font-bold text-lavender hover:underline">
+                  ${state.activeSoundId ? (ru ? '⏹ Выключить звук' : '⏹ Stop Audio') : (ru ? '🎵 Включить 432 Гц' : '🎵 Play 432 Hz Calm')}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reassuring Safety & Crisis Footer -->
+          <div class="bg-[#F9F8FF] border border-lavender/25 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-lavender/15 text-lavender flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+              </div>
+              <div>
+                <p class="font-display font-bold text-xs text-slate-800">Need human support? Connect to a licensed Almaty psychologist or free helpline (111 / 150)</p>
+                <p class="text-[11px] text-slate-500">Qamqor AI supports emotional well-being and never replaces emergency clinical care.</p>
+              </div>
+            </div>
+            <button onclick="openCrisisModal()" class="px-3.5 py-2 rounded-xl bg-lavender text-white text-xs font-semibold hover:opacity-90 transition shrink-0">
+              View Verified Helplines
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setMindTab(tab) { state.mindTab = tab; renderActiveScreen(); }
+
+    function selectMeditation(id) {
+      stopMeditationTimer();
+      state.activeMeditationId = id;
+      const tr = MEDITATION_TRACKS.find(x => x.id === id);
+      const mins = tr ? parseInt(tr.dur, 10) : 5;
+      state.meditationSeconds = mins * 60;
+      renderActiveScreen();
+    }
+
+    function toggleMeditation() {
+      if (state.meditationPlaying) {
+        stopMeditationTimer();
+        renderActiveScreen();
+        return;
+      }
+      state.meditationPlaying = true;
+      if (!state.activeSoundId) toggleAmbientSound('bowl');
+      renderActiveScreen();
+      state.meditationInterval = setInterval(() => {
+        state.meditationSeconds--;
+        if (state.meditationSeconds <= 0) {
+          stopMeditationTimer();
+          showToast(state.lang === 'ru' ? 'Медитация завершена! +20 баллов ЗОЖ' : 'Meditation completed! +20 HLS pts');
+          renderActiveScreen();
+          return;
+        }
+        const el = document.getElementById('meditation-timer-display');
+        if (el) {
+          const m = String(Math.floor(state.meditationSeconds / 60)).padStart(2, '0');
+          const s = String(state.meditationSeconds % 60).padStart(2, '0');
+          el.textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function stopMeditationTimer() {
+      if (state.meditationInterval) clearInterval(state.meditationInterval);
+      state.meditationInterval = null;
+      state.meditationPlaying = false;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('mind-chat-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      sendMindMessage(val);
+    }
+
+    function sendMindMessage(text) {
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      state.chatMessages.push({ sender: 'user', text, time: timeStr });
+      renderActiveScreen();
+
+      setTimeout(() => {
+        const feed = document.getElementById('mind-chat-feed');
+        if (feed) feed.scrollTop = feed.scrollHeight;
+      }, 20);
+
+      const lower = text.toLowerCase();
+      let reply = 'Thank you for opening up. What you’re feeling is valid, and you don’t have to carry it all at once. Let’s slow down for a moment — what feels like the heaviest weight on your shoulders right now?';
+      let action = null;
+
+      if (lower.includes('ferritin') || lower.includes('lab') || lower.includes('test') || lower.includes('анализ')) {
+        reply = 'Seeing a red “Low” flag on a blood test can trigger instant anxiety — that’s a completely normal reaction. Take a gentle breath: a Ferritin of 14 ng/mL is very common among young adults and very treatable with your physician’s guidance. Let’s look at the calm breakdown together and book a quick visit at Polyclinic #4.';
+        action = { label: 'Open Calm Lab Guide', fn: "setScreen(3, {biomarker:'ferritin'})" };
+      } else if (lower.includes('smog') || lower.includes('air') || lower.includes('winter') || lower.includes('смог')) {
+        reply = 'Living under gray winter inversions genuinely affects our mood and nervous system — research links PM2.5 to cognitive fatigue and eco-distress. You deserve fresh air and clarity. Right now, Medeu is reading 0 US AQI+ just 28 minutes away, and tomorrow morning wind will clear the city to 35 AQI+.';
+        action = { label: 'See Clean-Air Escapes', fn: "setScreen(5, {goFilter:'clean'})" };
+      } else if (lower.includes('exam') || lower.includes('burnout') || lower.includes('breathe') || lower.includes('учеб')) {
+        reply = 'Academic burnout sneaks up fast when you push through exhaustion without rest. Let’s try a quick CBT grounding step: name one tiny task you can finish in 10 minutes, and give yourself permission to pause everything else. Want to run the 3-minute Box Breathing timer right next to us?';
+        action = { label: 'Start 3-Min Breathing', fn: 'toggleBreathingTimer()' };
+      } else if (lower.includes('traffic') || lower.includes('stress') || lower.includes('vent') || lower.includes('пробк')) {
+        reply = 'Almaty traffic jams are draining — 73% of residents say congestion is their #1 daily stressor, and sitting in exhaust fumes spikes cortisol. Go ahead and vent freely here. When you’re ready, we can also check off-peak or Metro + walk routes to protect your evening calm.';
+        action = { label: 'Open Commute Shield', fn: 'setScreen(7)' };
+      }
+
+      setTimeout(() => {
+        state.chatMessages.push({ sender: 'ai', text: reply, time: timeStr, action });
+        if (state.screen === 2) {
+          renderActiveScreen();
+          const feed = document.getElementById('mind-chat-feed');
+          if (feed) feed.scrollTop = feed.scrollHeight;
+        }
+      }, 380);
+    }
+
+    function resetChat() {
+      state.chatMessages = [state.chatMessages[0]];
+      renderActiveScreen();
+      showToast('Chat reset cleanly');
+    }
+
+    function getBreathPattern() {
+      return state.breathing.mode === 'box'
+        ? [{ label: 'Inhale', sec: 4, scale: 1.48 }, { label: 'Hold', sec: 4, scale: 1.48 }, { label: 'Exhale', sec: 4, scale: 0.92 }, { label: 'Hold', sec: 4, scale: 0.92 }]
+        : [{ label: 'Inhale', sec: 4, scale: 1.52 }, { label: 'Hold', sec: 7, scale: 1.52 }, { label: 'Exhale', sec: 8, scale: 0.88 }];
+    }
+
+    function getBreathPhaseLabel() {
+      if (!state.breathing.running) return 'Ready';
+      return getBreathPattern()[state.breathing.phaseIndex].label;
+    }
+
+    function getBreathScale() {
+      if (!state.breathing.running) return 1.0;
+      return getBreathPattern()[state.breathing.phaseIndex].scale;
+    }
+
+    function setBreathMode(mode) {
+      stopBreathingTimer(true);
+      state.breathing.mode = mode;
+      renderActiveScreen();
+    }
+
+    function toggleBreathingTimer() {
+      if (state.breathing.running) {
+        stopBreathingTimer(false);
+        renderActiveScreen();
+        return;
+      }
+      state.breathing.running = true;
+      renderActiveScreen();
+      state.breathing.intervalId = setInterval(() => {
+        state.breathing.secondsLeft--;
+        state.breathing.phaseElapsed++;
+        const pat = getBreathPattern();
+        if (state.breathing.phaseElapsed >= pat[state.breathing.phaseIndex].sec) {
+          state.breathing.phaseElapsed = 0;
+          state.breathing.phaseIndex = (state.breathing.phaseIndex + 1) % pat.length;
+        }
+        if (state.breathing.secondsLeft <= 0) {
+          stopBreathingTimer(true);
+          showToast('3-minute breathing session completed! +20 pts');
+          renderActiveScreen();
+          return;
+        }
+        const orb = document.getElementById('breath-orb');
+        const pTxt = document.getElementById('breath-phase-text');
+        const cd = document.getElementById('breath-countdown');
+        if (orb && pTxt && cd) {
+          const cur = pat[state.breathing.phaseIndex];
+          orb.style.transform = `scale(${cur.scale})`;
+          pTxt.textContent = cur.label;
+          const m = String(Math.floor(state.breathing.secondsLeft / 60)).padStart(2, '0');
+          const s = String(state.breathing.secondsLeft % 60).padStart(2, '0');
+          cd.textContent = `${m}:${s}`;
+        }
+      }, 1000);
+    }
+
+    function stopBreathingTimer(resetTime) {
+      if (state.breathing.intervalId) clearInterval(state.breathing.intervalId);
+      state.breathing.intervalId = null;
+      state.breathing.running = false;
+      if (resetTime) {
+        state.breathing.secondsLeft = 180;
+        state.breathing.phaseIndex = 0;
+        state.breathing.phaseElapsed = 0;
+      }
+    }
+
+    function openCrisisModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-10 h-10 rounded-2xl bg-lavenderSoft text-lavender flex items-center justify-center font-bold">111</span>
+            <div>
+              <h3 class="font-display font-extrabold text-lg text-slate-800">Verified Human Support — Almaty &amp; Kazakhstan</h3>
+              <p class="text-xs text-slate-500">Confidential, free, and licensed clinical psychological assistance</p>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="p-3.5 rounded-2xl bg-canvas border border-borderSoft flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm text-slate-800">111 — State Contact Center (Family, Youth &amp; Psychological Support)</p>
+                <p class="text-xs text-slate-500">24/7 free toll-free hotline across Kazakhstan (KZ / RU)</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-tealPrimary text-white text-xs font-bold">Call 111</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-canvas border border-borderSoft flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm text-slate-800">150 — National Helpline for Youth &amp; Crisis Support</p>
+                <p class="text-xs text-slate-500">Anonymous 24/7 emotional counseling &amp; crisis guidance</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-lavender text-white text-xs font-bold">Call 150</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-canvas border border-borderSoft flex items-center justify-between">
+              <div>
+                <p class="font-display font-bold text-sm text-slate-800">Almaty Center for Mental Health &amp; Polyclinic Psychologists</p>
+                <p class="text-xs text-slate-500">Free consultation covered by OSMS via Damumed clinic attachment</p>
+              </div>
+              <button onclick="closeModal(); setScreen(3);" class="px-3 py-1.5 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-tealPrimary hover:bg-mintSoft">Book Visit</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    /* =====================================================================
+       9. SCREEN 03: QAMQOR BODY (DAMUMED LAB SYNC & POLYCLINIC BOOKING)
+       ===================================================================== */
+    function renderScreen03() {
+      const ru = state.lang === 'ru';
+      const activeBio = BIOMARKERS.find(b => b.id === state.selectedBiomarker) || BIOMARKERS[0];
+      const slots = ['Tomorrow, 09:30', 'Tomorrow, 11:00', 'Tomorrow, 14:15'];
+
+      const pts = activeBio.trend.map((p, i) => {
+        const x = 45 + i * 115;
+        const norm = (p.val - activeBio.minScale) / (activeBio.maxScale - activeBio.minScale);
+        const y = 95 - Math.max(0.08, Math.min(0.92, norm)) * 75;
+        return { ...p, x, y };
+      });
+      const polyPoints = pts.map(p => `${p.x},${p.y}`).join(' ');
+      const lineColor = activeBio.status === 'Optimal' ? '#16A34A' : (activeBio.status === 'Low' ? '#DC2626' : '#EA580C');
+      const labelFill = state.darkMode ? '#E6F2F0' : '#1E293B';
+
+      return `
+        <div class="adaptive-pad p-6 space-y-5 screen-animate">
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-borderSoft shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-mintSoft text-tealPrimary flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-display font-extrabold text-base text-slate-800">Synced with Damumed &amp; eGov Mobile</h2>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">IIN Biometric Auth</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  ${ru ? 'Понятный и спокойный интерфейс поверх данных Damumed (решение UX-проблемы 3.2★)' : 'Calm, human-friendly biomarker tracking built over Damumed records (solving the 3.2★ UX friction)'}
+                </p>
+              </div>
+            </div>
+            <button onclick="showToast('Synced latest Invivo & Polyclinic #4 PDFs from Damumed')" class="px-3.5 py-2 rounded-xl bg-mintSoft hover:bg-tealPrimary hover:text-white text-tealPrimary text-xs font-semibold transition">
+              ↻ Sync Now
+            </button>
+          </div>
+
+          <div class="adaptive-grid-12 grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="adaptive-col-span-5 lg:col-span-5 space-y-2.5">
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">${ru ? 'Ваши анализы (нажмите для разбора)' : 'Your Clinical Biomarkers (Tap to Inspect)'}</p>
+              ${BIOMARKERS.map(b => {
+                const selected = b.id === activeBio.id;
+                return `
+                  <button onclick="selectBiomarker('${b.id}')" class="w-full text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between ${
+                    selected
+                      ? 'bg-tealPrimary text-white border-tealPrimary shadow-md'
+                      : 'bg-white text-slate-800 border-borderSoft hover:border-tealPrimary/50'
+                  }">
+                    <div>
+                      <p class="font-display font-bold text-sm">${b.name}</p>
+                      <p class="text-[11px] ${selected ? 'text-emerald-100' : 'text-slate-400'}">Optimal: ${b.optimal}</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="font-display font-extrabold text-base">${b.value} <span class="text-[11px] font-medium opacity-80">${b.unit}</span></p>
+                      <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                        selected ? 'bg-white/15 text-white border-white/25' : b.statusColor
+                      }">${b.status}</span>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="adaptive-col-span-7 lg:col-span-7 bg-white rounded-3xl p-5 border border-borderSoft shadow-xs space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-mintSoft text-tealPrimary">✨ Calm Plain-Language AI Explanation</span>
+                  <h3 class="font-display font-extrabold text-lg text-slate-800 mt-1.5">${activeBio.name}: ${activeBio.value} ${activeBio.unit}</h3>
+                  <p class="text-[11px] text-slate-400">${activeBio.date} • Optimal: ${activeBio.optimal}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl text-xs font-bold border ${activeBio.statusColor}">${activeBio.status}</span>
+              </div>
+
+              <div class="bg-canvas rounded-2xl p-3.5 border border-borderSoft">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-semibold text-slate-600">6-Month Longitudinal Trend (2026)</span>
+                  <span class="text-[10px] text-slate-400">Damumed Historical Records</span>
+                </div>
+                <svg viewBox="0 0 320 115" class="w-full h-28 overflow-visible">
+                  <line x1="25" y1="25" x2="295" y2="25" stroke="${state.darkMode ? '#213633' : '#E2ECE9'}" stroke-dasharray="4 4"/>
+                  <line x1="25" y1="60" x2="295" y2="60" stroke="${state.darkMode ? '#213633' : '#E2ECE9'}" stroke-dasharray="4 4"/>
+                  <line x1="25" y1="95" x2="295" y2="95" stroke="${state.darkMode ? '#2D4A46' : '#CBDAD6'}"/>
+                  <polyline fill="none" stroke="${lineColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}"/>
+                  ${pts.map(p => `
+                    <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="${state.darkMode ? '#132220' : '#FFFFFF'}" stroke="${lineColor}" stroke-width="3"/>
+                    <text x="${p.x}" y="${p.y - 11}" text-anchor="middle" font-size="11" font-weight="700" fill="${labelFill}">${p.val}</text>
+                    <text x="${p.x}" y="111" text-anchor="middle" font-size="10" font-weight="600" fill="#64748B">${p.month}</text>
+                  `).join('')}
+                </svg>
+              </div>
+
+              <div class="space-y-2.5">
+                <p class="font-display font-bold text-sm text-tealPrimary">${activeBio.calmTitle}</p>
+                <p class="text-xs text-slate-600 leading-relaxed">${activeBio.calmText}</p>
+                <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-slate-700">
+                  <strong class="text-amber-500">Almaty Context:</strong> ${activeBio.almatyLink}
+                </div>
+                <p class="text-xs text-slate-600"><strong class="text-slate-800">Recommended Next Step:</strong> ${activeBio.nextStep}</p>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-2.5">
+                <span class="text-sm leading-none mt-0.5">⚕️</span>
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                  <strong>Medical Disclaimer:</strong> Informational summary only — Qamqor does not diagnose or prescribe. Please consult your licensed physician for diagnosis and iron or vitamin supplementation.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-tealPrimary">Damumed Attachment • Прикрепление</span>
+                <h3 class="font-display font-bold text-base text-slate-800 mt-0.5">Book Your Attached Polyclinic Doctor</h3>
+                <p class="text-xs text-slate-500">City Polyclinic #4, Almaty • Therapist Dr. S. Akhmetova (Free under OSMS)</p>
+              </div>
+              <button onclick="setScreen(6)" class="text-xs font-semibold text-tealPrimary hover:underline">Attach 1-Page Doctor Brief →</button>
+            </div>
+
+            ${state.appointmentBooked ? `
+              <div class="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex flex-wrap items-center justify-between gap-3 screen-animate">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">✓</div>
+                  <div>
+                    <p class="font-display font-bold text-sm text-emerald-500">Appointment Confirmed via Damumed!</p>
+                    <p class="text-xs text-slate-600">Dr. S. Akhmetova • City Polyclinic #4, Room 214 • <strong>${state.selectedSlot}</strong></p>
+                  </div>
+                </div>
+                <button onclick="cancelAppointment()" class="px-3 py-1.5 rounded-xl bg-white border border-borderSoft text-xs font-semibold text-slate-700 hover:opacity-80 transition">Change Slot</button>
+              </div>
+            ` : `
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                  ${slots.map(s => `
+                    <button onclick="selectSlot('${s}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+                      state.selectedSlot === s
+                        ? 'bg-tealPrimary text-white border-tealPrimary shadow-xs'
+                        : 'bg-canvas text-slate-700 border-borderSoft hover:border-tealPrimary'
+                    }">${s}</button>
+                  `).join('')}
+                </div>
+                <button onclick="confirmAppointment()" class="px-5 py-2.5 rounded-xl bg-tealPrimary hover:bg-tealHover text-white text-xs font-bold shadow-sm transition">
+                  Confirm Damumed Appointment
+                </button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectBiomarker(id) { state.selectedBiomarker = id; renderActiveScreen(); }
+    function selectSlot(slot) { state.selectedSlot = slot; renderActiveScreen(); }
+    function confirmAppointment() { state.appointmentBooked = true; renderActiveScreen(); showToast(`Confirmed: Dr. Akhmetova (${state.selectedSlot})`); }
+    function cancelAppointment() { state.appointmentBooked = false; renderActiveScreen(); }
+
+    /* =====================================================================
+       10. SCREEN 04: QAMQOR AIR & WEATHER MAP (HYPERLOCAL ALMATY RADAR)
+       ===================================================================== */
+    function renderScreen04() {
+      const ru = state.lang === 'ru';
+      const st = ALMATY_STATIONS.find(s => s.id === state.selectedStationId) || ALMATY_STATIONS[5];
+      const fc = HOURLY_FORECAST[state.selectedForecastIdx] || HOURLY_FORECAST[0];
+
+      const chartW = 580, chartH = 150;
+      const fPts = HOURLY_FORECAST.map((item, idx) => {
+        const x = 24 + (idx / (HOURLY_FORECAST.length - 1)) * (chartW - 48);
+        const y = chartH - 22 - (item.aqi / 165) * (chartH - 42);
+        const windH = (item.wind / 16) * 45;
+        return { ...item, idx, x, y, windH };
+      });
+      const fPolyline = fPts.map(p => `${p.x},${p.y}`).join(' ');
+      const cleanStart = fPts[6].x - 8;
+      const cleanWidth = (fPts[11].x - fPts[6].x) + 16;
+
+      return `
+        <div class="adaptive-pad p-6 space-y-5 screen-animate">
+          <div class="bg-gradient-to-r from-[#C2410C] via-[#EA580C] to-[#F97316] rounded-3xl p-5 text-white shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] font-semibold text-orange-100 uppercase tracking-wider">Almaty Live Air &amp; Weather • Nov 19, 2026 (13:00)</p>
+                <div class="flex items-baseline gap-3 mt-1">
+                  <span class="font-display font-extrabold text-4xl">148</span>
+                  <div>
+                    <p class="font-display font-bold text-sm">US AQI+ • Unhealthy for Sensitive Groups</p>
+                    <p class="text-xs text-orange-100">PM2.5: <strong>54.6 µg/m³</strong> (10.9× WHO annual guideline)</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 bg-white/15 backdrop-blur-xs rounded-2xl px-4 py-2.5 border border-white/20 text-xs">
+                <div class="text-center pr-3 border-r border-white/20">
+                  <p class="font-display font-extrabold text-lg">11°C</p>
+                  <p class="text-[10px] text-orange-100">Hazy</p>
+                </div>
+                <div class="space-y-0.5">
+                  <p>Wind: <strong>5 km/h</strong></p>
+                  <p>Humidity: <strong>46%</strong></p>
+                  <p class="text-[10px] text-orange-100">133 stations / 40 contributors</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="adaptive-grid-12 grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="adaptive-col-span-7 lg:col-span-7 bg-white rounded-3xl p-4 border border-borderSoft shadow-xs">
+              <div class="flex items-center justify-between mb-2">
+                <div>
+                  <h3 class="font-display font-bold text-sm text-slate-800">${ru ? 'Интерактивная карта станций Алматы' : 'Hyperlocal Almaty Station Radar'}</h3>
+                  <p class="text-[11px] text-slate-500">Tap any of the 11 live pins (North Lower Basin → South Foothills)</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-canvas border border-borderSoft text-slate-500">N ↑ • Foothills ↓</span>
+              </div>
+
+              <div class="rounded-2xl overflow-hidden border border-borderSoft bg-[#EDF5F3]">
+                <svg viewBox="0 0 560 350" class="w-full h-auto block select-none">
+                  <defs>
+                    <linearGradient id="basinGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FEE2E2" stop-opacity="0.55"/>
+                      <stop offset="55%" stop-color="#FFEDD5" stop-opacity="0.45"/>
+                      <stop offset="82%" stop-color="#ECFDF5" stop-opacity="0.8"/>
+                      <stop offset="100%" stop-color="#D1FAE5" stop-opacity="0.95"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="560" height="350" fill="url(#basinGrad)"/>
+
+                  <text x="65" y="42" font-size="10" font-weight="700" fill="#991B1B" opacity="0.65">ALATAU / TURKSIB (LOWER BASIN)</text>
+                  <text x="380" y="42" font-size="10" font-weight="700" fill="#7C3AED" opacity="0.65">ZHETYSU / NORTH-EAST</text>
+                  <text x="36" y="218" font-size="10" font-weight="700" fill="#9A3412" opacity="0.6">BOSTANDYK</text>
+
+                  <path d="M 15 112 Q 280 105 545 115" stroke="#FFFFFF" stroke-width="5" fill="none" opacity="0.85"/>
+                  <text x="275" y="103" font-size="9" font-weight="600" fill="#64748B">Raiymbek Ave</text>
+
+                  <path d="M 20 170 Q 280 166 535 162" stroke="#FFFFFF" stroke-width="5.5" fill="none" opacity="0.9"/>
+                  <text x="392" y="158" font-size="9" font-weight="600" fill="#475569">Abai Ave</text>
+
+                  <path d="M 30 228 Q 280 236 530 218" stroke="#FFFFFF" stroke-width="5" fill="none" opacity="0.9"/>
+                  <text x="265" y="246" font-size="9" font-weight="600" fill="#475569">Al-Farabi Ave</text>
+
+                  <path d="M 332 20 L 352 260" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.8"/>
+                  <path d="M 418 40 L 460 315" stroke="#FFFFFF" stroke-width="4" fill="none" opacity="0.8"/>
+                  <text x="424" y="270" font-size="9" font-weight="600" fill="#0F5C54">Dostyk → Medeu</text>
+
+                  <path d="M 0 350 L 0 302 L 75 274 L 155 308 L 245 268 L 340 296 L 440 264 L 520 294 L 560 278 L 560 350 Z" fill="#A7D7C5" opacity="0.7"/>
+                  <path d="M 0 350 L 0 322 L 105 294 L 210 328 L 315 290 L 425 322 L 505 288 L 560 312 L 560 350 Z" fill="#0F5C54" opacity="0.22"/>
+                  <text x="280" y="341" text-anchor="middle" font-size="10" font-weight="700" fill="#0F5C54" letter-spacing="1.2">TRANS-ILI ALATAU MOUNTAINS (CLEAN AIR ZONE)</text>
+
+                  ${ALMATY_STATIONS.map(pin => {
+                    const color = getAqiColor(pin.aqi);
+                    const isSel = pin.id === st.id;
+                    return `
+                      <g class="cursor-pointer" onclick="selectStation('${pin.id}')">
+                        ${isSel ? `<circle cx="${pin.x}" cy="${pin.y}" r="16" fill="${color}" class="pin-pulse"/>` : ''}
+                        <circle cx="${pin.x}" cy="${pin.y}" r="${isSel ? 15 : 12.5}" fill="${color}" stroke="#FFFFFF" stroke-width="${isSel ? 3 : 2}"/>
+                        <text x="${pin.x}" y="${pin.y + 3.5}" text-anchor="middle" font-size="${isSel ? 10 : 9}" font-weight="800" fill="#FFFFFF">${pin.aqi}</text>
+                        <rect x="${pin.x - 42}" y="${pin.y + 16}" width="84" height="14" rx="4" fill="#FFFFFF" opacity="0.88"/>
+                        <text x="${pin.x}" y="${pin.y + 26}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1E293B">${pin.name.length > 16 ? pin.name.slice(0, 15) + '…' : pin.name}</text>
+                      </g>
+                    `;
+                  }).join('')}
+                </svg>
+              </div>
+            </div>
+
+            <div class="adaptive-col-span-5 lg:col-span-5 flex flex-col gap-3">
+              <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Selected Monitoring Station</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getAqiBgClasses(st.aqi)}">${st.category}</span>
+                  </div>
+                  <h3 class="font-display font-extrabold text-lg text-slate-800 mt-1">${st.name}</h3>
+                  <p class="text-xs text-slate-500">${st.district}</p>
+
+                  <div class="grid grid-cols-2 gap-2.5 my-4">
+                    <div class="p-3 rounded-2xl bg-canvas border border-borderSoft">
+                      <p class="text-[10px] font-semibold text-slate-400">LIVE US AQI+</p>
+                      <p class="font-display font-extrabold text-2xl mt-0.5" style="color:${getAqiColor(st.aqi)}">${st.aqi}</p>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-canvas border border-borderSoft">
+                      <p class="text-[10px] font-semibold text-slate-400">PM2.5 ESTIMATE</p>
+                      <p class="font-display font-extrabold text-2xl text-slate-800 mt-0.5">${st.pm25} <span class="text-xs font-medium text-slate-400">µg/m³</span></p>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-2xl bg-mintSoft/60 border border-tealPrimary/15 text-xs text-slate-700 leading-relaxed">
+                    <strong class="text-tealPrimary">Qamqor Advice:</strong> ${st.advice}
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-borderSoft flex items-center justify-between text-[11px]">
+                  <span class="text-slate-400">Source: IQAir / AirKaz / Kazhydromet</span>
+                  <button onclick="setScreen(5, {goFilter:'clean'})" class="font-bold text-tealPrimary hover:underline">Escape to Medeu (0) →</button>
+                </div>
+              </div>
+
+              <div class="adaptive-protection-grid grid grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-2xl p-3 border border-borderSoft flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-xl bg-orange-500/15 text-aqiUsg flex items-center justify-center text-base shrink-0">🪟</span>
+                  <div><p class="font-bold text-[11px] text-slate-800">Close Windows</p><p class="text-[10px] text-slate-500">Until 01:00 AM</p></div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-borderSoft flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-xl bg-mintSoft text-tealPrimary flex items-center justify-center text-base shrink-0">💨</span>
+                  <div><p class="font-bold text-[11px] text-slate-800">HEPA Purifier</p><p class="text-[10px] text-slate-500">Run on Auto</p></div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-borderSoft flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-xl bg-red-500/15 text-red-500 flex items-center justify-center text-base shrink-0">😷</span>
+                  <div><p class="font-bold text-[11px] text-slate-800">Wear N95 Mask</p><p class="text-[10px] text-slate-500">Sensitive groups</p></div>
+                </div>
+                <div class="bg-white rounded-2xl p-3 border border-borderSoft flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-xl bg-lavenderSoft text-lavender flex items-center justify-center text-base shrink-0">🧘</span>
+                  <div><p class="font-bold text-[11px] text-slate-800">Workout Indoors</p><p class="text-[10px] text-slate-500">Or Medeu (0 AQI)</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-display font-bold text-sm text-slate-800">48-Hour Hourly AQI+ Forecast &amp; Wind Dispersion (Nov 19–21)</h3>
+                <p class="text-xs text-slate-500">Click any data point • Green band marks tomorrow’s optimal clean-air window (01:00–10:00, AQI+ 35–46, Wind 14 km/h)</p>
+              </div>
+              <div class="px-3 py-1.5 rounded-xl bg-canvas border border-borderSoft text-xs font-semibold text-slate-700">
+                ${fc.label}: <span style="color:${getAqiColor(fc.aqi)}">${fc.aqi} AQI+</span> • 💨 ${fc.wind} km/h • ${fc.temp}°C
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <svg viewBox="0 0 ${chartW} ${chartH + 14}" class="w-full min-w-[460px] h-44">
+                <rect x="${cleanStart}" y="12" width="${cleanWidth}" height="${chartH - 34}" rx="8" fill="#16A34A" opacity="${state.darkMode ? '0.2' : '0.15'}"/>
+                <text x="${cleanStart + cleanWidth/2}" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="#16A34A">CLEAN WINDOW (35–46 AQI+)</text>
+
+                <line x1="20" y1="${chartH - 22}" x2="${chartW - 20}" y2="${chartH - 22}" stroke="${state.darkMode ? '#2D4A46' : '#CBDAD6'}"/>
+                <line x1="20" y1="75" x2="${chartW - 20}" y2="75" stroke="${state.darkMode ? '#213633' : '#E2ECE9'}" stroke-dasharray="3 3"/>
+
+                ${fPts.map(p => `
+                  <rect x="${p.x - 5}" y="${chartH - 22 - p.windH}" width="10" height="${p.windH}" rx="3" fill="#38BDF8" opacity="0.45"/>
+                `).join('')}
+
+                <polyline fill="none" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${fPolyline}"/>
+
+                ${fPts.map(p => {
+                  const sel = p.idx === state.selectedForecastIdx;
+                  return `
+                    <g class="cursor-pointer" onclick="selectForecastPoint(${p.idx})">
+                      <circle cx="${p.x}" cy="${p.y}" r="${sel ? 6.5 : 4}" fill="${sel ? getAqiColor(p.aqi) : (state.darkMode ? '#132220' : '#FFFFFF')}" stroke="${getAqiColor(p.aqi)}" stroke-width="2.5"/>
+                      ${p.idx % 3 === 0 || sel ? `<text x="${p.x}" y="${chartH - 6}" text-anchor="middle" font-size="9" font-weight="${sel ? 700 : 500}" fill="#64748B">${p.short}</text>` : ''}
+                    </g>
+                  `;
+                }).join('')}
+              </svg>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectStation(id) { state.selectedStationId = id; renderActiveScreen(); }
+    function selectForecastPoint(idx) { state.selectedForecastIdx = idx; renderActiveScreen(); }
+
+    /* =====================================================================
+       11. SCREEN 05: QAMQOR GO (CLEAN-AIR SPOTS & REGIONAL ECO-TOURS)
+       ===================================================================== */
+    function renderPlaceArt(type) {
+      if (type === 'mountain' || type === 'pine') {
+        return `<svg viewBox="0 0 240 90" class="w-full h-full opacity-90"><path d="M0 90 L55 32 L105 72 L155 20 L215 74 L240 50 L240 90 Z" fill="rgba(255,255,255,0.2)"/><path d="M20 90 L85 45 L145 90 Z" fill="rgba(255,255,255,0.14)"/><circle cx="195" cy="24" r="10" fill="rgba(255,255,255,0.35)"/></svg>`;
+      }
+      if (type === 'lake' || type === 'canyon') {
+        return `<svg viewBox="0 0 240 90" class="w-full h-full opacity-90"><path d="M0 64 Q60 52 120 64 T240 60 L240 90 L0 90 Z" fill="rgba(255,255,255,0.22)"/><path d="M25 60 L75 18 L125 60 Z" fill="rgba(255,255,255,0.18)"/><path d="M120 60 L175 24 L228 60 Z" fill="rgba(255,255,255,0.14)"/></svg>`;
+      }
+      return `<svg viewBox="0 0 240 90" class="w-full h-full opacity-90"><rect x="35" y="34" width="170" height="56" rx="8" fill="rgba(255,255,255,0.18)"/><circle cx="120" cy="28" r="14" fill="rgba(255,255,255,0.28)"/><rect x="65" y="50" width="26" height="40" rx="4" fill="rgba(255,255,255,0.2)"/><rect x="148" y="50" width="26" height="40" rx="4" fill="rgba(255,255,255,0.2)"/></svg>`;
+    }
+
+    function renderScreen05() {
+      const ru = state.lang === 'ru';
+      const tabs = [
+        { id: 'all', label: ru ? 'Все места' : 'All' },
+        { id: 'clean', label: ru ? 'Чистый воздух (< 60)' : 'Clean Air Now (AQI < 60)' },
+        { id: 'tours', label: ru ? 'Эко-туры Алматы' : 'Almaty Eco-Tours' },
+        { id: 'indoor', label: ru ? 'Чистые помещения' : 'Indoor Safe Havens' }
+      ];
+      const filtered = state.goFilter === 'all' ? GO_PLACES : GO_PLACES.filter(p => p.category === state.goFilter);
+
+      return `
+        <div class="adaptive-pad p-6 space-y-5 screen-animate">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-extrabold text-xl text-slate-800">Qamqor Go — ${ru ? 'Куда выйти прямо сейчас' : 'Where to Go Right Now'}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Live recommendations filtered by Almaty’s 133 air stations, weather (11°C), and traffic</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-500">
+              🏔️ Foothills are 148 AQI+ cleaner than downtown
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${tabs.map(t => `
+              <button onclick="setGoFilter('${t.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+                state.goFilter === t.id
+                  ? 'bg-tealPrimary text-white border-tealPrimary shadow-xs'
+                  : 'bg-white text-slate-600 border-borderSoft hover:border-tealPrimary'
+              }">${t.label}</button>
+            `).join('')}
+          </div>
+
+          <div class="adaptive-grid-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered.map(p => `
+              <div class="bg-white rounded-3xl border border-borderSoft shadow-xs overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+                <div>
+                  <div class="h-28 bg-gradient-to-br ${p.accent} relative overflow-hidden p-3 flex flex-col justify-between">
+                    <div class="absolute inset-0">${renderPlaceArt(p.illustration)}</div>
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${p.aqiClass} shadow-xs">${p.aqiLabel}</span>
+                      <span class="px-2 py-0.5 rounded-lg bg-black/25 text-white text-[10px] font-semibold backdrop-blur-xs">${p.temp}</span>
+                    </div>
+                    <span class="relative z-10 text-[11px] font-semibold text-white/95">${p.time}</span>
+                  </div>
+
+                  <div class="p-4">
+                    <h3 class="font-display font-bold text-sm text-slate-800">${p.title}</h3>
+                    <p class="text-xs text-slate-500 mt-1">${p.subtitle}</p>
+                  </div>
+                </div>
+
+                <div class="px-4 pb-4 pt-2 border-t border-borderSoft/60 flex items-center justify-between">
+                  <span class="text-xs font-bold text-tealPrimary">${p.price}</span>
+                  <button onclick="openPlaceModal('${p.id}')" class="px-3 py-1.5 rounded-xl bg-mintSoft hover:bg-tealPrimary text-tealPrimary hover:text-white text-xs font-semibold transition">
+                    View Details / Reserve
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setGoFilter(f) { state.goFilter = f; renderActiveScreen(); }
+
+    function openPlaceModal(placeId) {
+      const p = GO_PLACES.find(x => x.id === placeId);
+      if (!p) return;
+      openModal(`
+        <div class="space-y-4">
+          <div class="h-32 rounded-2xl bg-gradient-to-br ${p.accent} p-4 flex flex-col justify-between text-white relative overflow-hidden">
+            <div class="absolute inset-0">${renderPlaceArt(p.illustration)}</div>
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${p.aqiClass}">${p.aqiLabel}</span>
+              <span class="text-xs font-bold bg-black/25 px-2.5 py-1 rounded-lg">${p.temp}</span>
+            </div>
+            <h3 class="relative z-10 font-display font-extrabold text-xl">${p.title}</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${p.details}</p>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-2xl bg-canvas border border-borderSoft"><span class="text-slate-400 block">Timing / Travel</span><strong class="text-slate-800">${p.time}</strong></div>
+            <div class="p-3 rounded-2xl bg-canvas border border-borderSoft"><span class="text-slate-400 block">Cost</span><strong class="text-tealPrimary">${p.price}</strong></div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button onclick="closeModal(); showToast('Reserved / saved to your Qamqor Go plan! (+25 HLS pts)');" class="flex-1 py-2.5 rounded-xl bg-tealPrimary hover:bg-tealHover text-white text-xs font-bold transition">
+              ${p.category === 'tours' ? 'Reserve Tour Spot' : 'Save Route & Check Directions'}
+            </button>
+            <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-canvas border border-borderSoft text-xs font-semibold text-slate-600">Close</button>
+          </div>
+        </div>
+      `);
+    }
+
+    /* =====================================================================
+       12. SCREEN 06: QAMQOR BIO-LINK (MIND × BODY × AIR ENGINE & DOCTOR BRIEF)
+       ===================================================================== */
+    function renderScreen06() {
+      const ru = state.lang === 'ru';
+      return `
+        <div class="adaptive-pad p-6 space-y-5 screen-animate">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-500 border border-sky-500/30">NEW • Signature Innovation</span>
+              <h2 class="font-display font-extrabold text-xl text-slate-800 mt-1">Qamqor Bio-Link — Mind × Body × Air</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Cross-correlating Damumed biomarkers, Almaty PM2.5 exposure, and emotional state</p>
+            </div>
+            <button onclick="openDoctorBriefModal()" class="px-4 py-2.5 rounded-2xl bg-tealPrimary hover:bg-tealHover text-white text-xs font-bold shadow-sm transition flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <span>${ru ? 'Создать Doctor Brief (1 стр.)' : 'Generate 1-Page Doctor Brief'}</span>
+            </button>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs">
+            <h3 class="font-display font-bold text-sm text-slate-800 mb-3 text-center">Live Tri-Modal Correlation Engine</h3>
+            <div class="adaptive-grid-3 grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+              <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25">
+                <span class="text-[10px] font-bold uppercase text-rose-500">Body (Damumed)</span>
+                <p class="font-display font-bold text-sm text-slate-800 mt-1">Ferritin 14 ng/mL (Low)</p>
+                <p class="text-xs text-slate-600 mt-0.5">Vitamin D 19 ng/mL • Hb 118 g/L</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-gradient-to-br from-tealPrimary to-[#177E72] text-white text-center shadow-md">
+                <p class="text-[10px] uppercase font-bold text-emerald-200">Bio-Link Synthesis</p>
+                <p class="font-display font-extrabold text-2xl mt-0.5">72 / 100</p>
+                <p class="text-[11px] text-emerald-100 mt-1">High Fatigue Driver Detected:<br/>Iron Dip + 149 AQI+ Smog + Stress</p>
+              </div>
+              <div class="space-y-2.5">
+                <div class="p-3.5 rounded-2xl bg-orange-500/10 border border-orange-500/25">
+                  <span class="text-[10px] font-bold uppercase text-aqiUsg">Air (Satbayev Univ.)</span>
+                  <p class="font-display font-bold text-xs text-slate-800 mt-0.5">149 US AQI+ • PM2.5 54.6 µg/m³</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-lavenderSoft/80 border border-lavender/20">
+                  <span class="text-[10px] font-bold uppercase text-lavender">Mind (Qamqor Mind)</span>
+                  <p class="font-display font-bold text-xs text-slate-800 mt-0.5">Afternoon Fatigue &amp; Exam Stress</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="adaptive-grid-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs space-y-3">
+              <h3 class="font-display font-bold text-sm text-slate-800">Why You May Feel Extra Exhausted Today</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                It’s not “just in your head” or laziness. Your <strong>low Ferritin (14 ng/mL)</strong> reduces cellular oxygen delivery, while <strong>54.6 µg/m³ PM2.5</strong> adds systemic inflammatory load and blocks winter UV-B (lowering Vitamin D to 19). Under university deadlines, this physical strain amplifies emotional overwhelm.
+              </p>
+              <div class="p-3 rounded-2xl bg-mintSoft/60 border border-tealPrimary/15 text-xs text-tealPrimary font-medium">
+                💡 Designed to support Kazakhstan’s healthcare workforce (>7,700 staff deficit) by preparing structured, clinician-ready summaries before your polyclinic visit.
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs space-y-3">
+              <h3 class="font-display font-bold text-sm text-slate-800">3 Realistic Gentle Steps for Today</h3>
+              <div class="space-y-2.5">
+                <div class="flex items-start gap-3 p-3 rounded-2xl bg-canvas border border-borderSoft">
+                  <span class="w-6 h-6 rounded-lg bg-tealPrimary text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                  <p class="text-xs text-slate-700"><strong>Protect oxygen load:</strong> Skip intense outdoor cardio at 149 AQI+; take a 3-min calm breath indoors instead.</p>
+                </div>
+                <div class="flex items-start gap-3 p-3 rounded-2xl bg-canvas border border-borderSoft">
+                  <span class="w-6 h-6 rounded-lg bg-tealPrimary text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                  <p class="text-xs text-slate-700"><strong>Bring your Doctor Brief:</strong> Share your 6-month Ferritin drop (32→21→14) with Dr. Akhmetova tomorrow.</p>
+                </div>
+                <div class="flex items-start gap-3 p-3 rounded-2xl bg-canvas border border-borderSoft">
+                  <span class="w-6 h-6 rounded-lg bg-tealPrimary text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                  <p class="text-xs text-slate-700"><strong>Plan a clean-air reset:</strong> Open windows tomorrow 08:00 (35 AQI+) or visit Medeu (0 AQI+) this weekend.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openDoctorBriefModal() {
+      openModal(`
+        <div id="doctor-brief-printable" class="space-y-4">
+          <div class="flex items-start justify-between border-b border-borderSoft pb-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-tealPrimary">Qamqor Bio-Link • Clinical Pre-Visit Summary</span>
+              <h3 class="font-display font-extrabold text-lg text-slate-800">1-Page Patient Doctor Brief</h3>
+              <p class="text-xs text-slate-500">Patient: ${state.user.fullName} • IIN: ${state.user.iinMasked} • Attached: City Polyclinic #4, Almaty</p>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-500">Generated Nov 19, 2026</span>
+          </div>
+
+          <div>
+            <h4 class="font-display font-bold text-xs uppercase text-slate-500 mb-1.5">1. Damumed Longitudinal Biomarkers (6 Months)</h4>
+            <div class="overflow-x-auto border border-borderSoft rounded-xl">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-canvas text-slate-600">
+                  <tr><th class="p-2">Biomarker</th><th class="p-2">May 2026</th><th class="p-2">Aug 2026</th><th class="p-2">Nov 2026</th><th class="p-2">Status</th></tr>
+                </thead>
+                <tbody class="divide-y divide-borderSoft">
+                  <tr><td class="p-2 font-semibold">Ferritin</td><td class="p-2">32 ng/mL</td><td class="p-2">21 ng/mL</td><td class="p-2 font-bold text-red-500">14 ng/mL</td><td class="p-2 text-red-500 font-semibold">Low</td></tr>
+                  <tr><td class="p-2 font-semibold">25(OH) Vitamin D</td><td class="p-2">34 ng/mL</td><td class="p-2">26 ng/mL</td><td class="p-2 font-bold text-amber-500">19 ng/mL</td><td class="p-2 text-amber-500 font-semibold">Insufficient</td></tr>
+                  <tr><td class="p-2 font-semibold">Hemoglobin</td><td class="p-2">126 g/L</td><td class="p-2">121 g/L</td><td class="p-2 font-bold text-orange-500">118 g/L</td><td class="p-2 text-orange-500 font-semibold">Borderline</td></tr>
+                  <tr><td class="p-2 font-semibold">TSH / Glucose</td><td class="p-2">2.3 / 4.8</td><td class="p-2">2.0 / 5.0</td><td class="p-2">2.1 / 4.9</td><td class="p-2 text-emerald-500 font-semibold">Optimal</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-2xl bg-canvas border border-borderSoft">
+              <h4 class="font-bold text-slate-700 mb-1">2. 14-Day Environmental Exposure</h4>
+              <p class="text-slate-600">District: ${state.user.district}. Avg PM2.5: <strong>41.2 µg/m³</strong>. Peak today: 54.6 µg/m³ (149 US AQI+).</p>
+            </div>
+            <div class="p-3 rounded-2xl bg-canvas border border-borderSoft">
+              <h4 class="font-bold text-slate-700 mb-1">3. Self-Reported Symptom &amp; Mood Log</h4>
+              <p class="text-slate-600">Persistent afternoon fatigue (9/14 days), mild exam anxiety, decreased concentration during peak smog days.</p>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-mintSoft/50 border border-tealPrimary/15 text-xs text-slate-700">
+            <h4 class="font-bold text-tealPrimary mb-1">4. Suggested Questions for Therapist (Dr. S. Akhmetova)</h4>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>Should we investigate root causes of declining ferritin (32 → 14 ng/mL) and start oral iron therapy?</li>
+              <li>What winter Vitamin D3 maintenance dose is appropriate for my 19 ng/mL level?</li>
+            </ul>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button onclick="downloadDoctorBrief()" class="px-4 py-2 rounded-xl bg-tealPrimary text-white text-xs font-bold hover:bg-tealHover transition">⬇️ Download Brief</button>
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-white border border-borderSoft text-tealPrimary text-xs font-bold hover:bg-mintSoft transition">🖨️ Print</button>
+            <button onclick="copyDoctorBrief()" class="px-4 py-2 rounded-xl bg-mintSoft text-tealPrimary text-xs font-bold hover:bg-tealPrimary hover:text-white transition">📋 Copy Summary</button>
+            <button onclick="closeModal()" class="ml-auto px-4 py-2 rounded-xl bg-canvas border border-borderSoft text-xs font-semibold text-slate-600">Close</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function buildDoctorBriefHTML() {
+      const u = state.user;
+      const rows = [
+        ['Ferritin', '32 ng/mL', '21 ng/mL', '<b>14 ng/mL</b>', 'Low'],
+        ['25(OH) Vitamin D', '34 ng/mL', '26 ng/mL', '<b>19 ng/mL</b>', 'Insufficient'],
+        ['Hemoglobin', '126 g/L', '121 g/L', '<b>118 g/L</b>', 'Borderline'],
+        ['TSH / Glucose', '2.3 / 4.8', '2.0 / 5.0', '2.1 / 4.9', 'Optimal']
+      ];
+      const tr = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+      const qs = [
+        'Should we investigate root causes of declining ferritin (32 → 14 ng/mL) and start oral iron therapy?',
+        'What winter Vitamin D3 maintenance dose is appropriate for my 19 ng/mL level?'
+      ].map(q => `<li>${q}</li>`).join('');
+      return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Qamqor Doctor Brief</title>
+<style>
+body{font-family:system-ui,-apple-system,Arial,sans-serif;color:#132A27;max-width:720px;margin:0 auto;padding:20px 16px;line-height:1.5;font-size:14px}
+.kicker{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#0F5C54}
+h1{font-size:20px;color:#0F5C54;margin:4px 0}
+.muted{color:#64748B;font-size:12px}
+h2{font-size:12px;text-transform:uppercase;color:#64748B;margin:18px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #E2ECE9;padding:7px;text-align:left}
+th{background:#F6FAF9}
+.box{border:1px solid #E2ECE9;background:#F6FAF9;border-radius:10px;padding:10px 12px;font-size:13px}
+</style></head><body>
+<span class="kicker">Qamqor Bio-Link • Clinical Pre-Visit Summary</span>
+<h1>1-Page Patient Doctor Brief</h1>
+<p class="muted">Patient: ${u.fullName} • IIN: ${u.iinMasked} • Attached: City Polyclinic #4, Almaty<br>Generated Nov 19, 2026</p>
+<h2>1. Damumed Longitudinal Biomarkers (6 Months)</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Biomarker</th><th>May 2026</th><th>Aug 2026</th><th>Nov 2026</th><th>Status</th></tr></thead><tbody>${tr}</tbody></table></div>
+<h2>2. 14-Day Environmental Exposure</h2>
+<div class="box">District: ${u.district}. Avg PM2.5: <b>41.2 µg/m³</b>. Peak today: 54.6 µg/m³ (149 US AQI+).</div>
+<h2>3. Self-Reported Symptom &amp; Mood Log</h2>
+<div class="box">Persistent afternoon fatigue (9/14 days), mild exam anxiety, decreased concentration during peak smog days.</div>
+<h2>4. Suggested Questions for Therapist (Dr. S. Akhmetova)</h2>
+<div class="box"><ul style="margin:0;padding-left:18px">${qs}</ul></div>
+<p class="muted" style="margin-top:18px">Informational summary only. Qamqor does not diagnose or prescribe. Consult your licensed physician.</p>
+</body></html>`;
+    }
+
+    function downloadDoctorBrief() {
+      try {
+        const blob = new Blob([buildDoctorBriefHTML()], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'qamqor-doctor-brief.html';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        showToast('Brief downloaded. Open it, then Share > Print / Save as PDF');
+      } catch (err) {
+        showToast('Download not supported here. Use Copy Summary instead');
+      }
+    }
+
+    function copyDoctorBrief() {
+      const txt = `Qamqor Doctor Brief (Nov 19, 2026) — Patient: ${state.user.fullName} | Ferritin: 14 ng/mL (Low, down from 32) | Vit D: 19 ng/mL | Hb: 118 g/L | TSH: 2.1 | Glucose: 4.9 | 14-day Almaty PM2.5 avg: 41.2 µg/m³ (Peak 149 AQI+)`;
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Doctor Brief copied to clipboard!');
+      } catch (err) {
+        showToast('Summary ready for export');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* =====================================================================
+       13. SCREEN 07: FAMILY & COMMUTE SHIELD
+       ===================================================================== */
+    function renderScreen07() {
+      const prof = FAMILY_PROFILES[state.selectedFamily];
+
+      return `
+        <div class="adaptive-pad p-6 space-y-5 screen-animate">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-mintSoft text-tealPrimary border border-tealPrimary/20">NEW • Vulnerable Care &amp; Smart Routes</span>
+            <h2 class="font-display font-extrabold text-xl text-slate-800 mt-1">Qamqor Family &amp; Commute Shield</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Protecting children, asthmatics &amp; seniors in lower Almaty + bypassing the 73% traffic stress</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${Object.entries(FAMILY_PROFILES).map(([key, p]) => {
+              const active = state.selectedFamily === key;
+              return `
+                <button onclick="selectFamily('${key}')" class="text-left p-3.5 rounded-2xl border transition ${
+                  active ? 'bg-tealPrimary text-white border-tealPrimary shadow-md' : 'bg-white text-slate-800 border-borderSoft hover:border-tealPrimary/50'
+                }">
+                  <p class="font-display font-bold text-xs">${p.name}</p>
+                  <p class="text-[11px] mt-0.5 ${active ? 'text-emerald-100' : 'text-slate-500'}">${p.district}</p>
+                  <span class="inline-block mt-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${active ? 'bg-white/20 text-white' : getAqiBgClasses(p.currentAqi)}">${p.currentAqi} US AQI+</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base text-slate-800">${prof.name} — ${prof.condition}</h3>
+                <p class="text-xs text-slate-500">District PM2.5 Baseline: <strong>${prof.districtPm}</strong> (vs Foothills 22.1–27.1 µg/m³)</p>
+              </div>
+              <span class="px-3 py-1 rounded-xl text-xs font-bold border ${prof.riskColor}">${prof.riskLevel}</span>
+            </div>
+            <ul class="space-y-2 pt-1">
+              ${prof.tips.map(t => `
+                <li class="flex items-start gap-2.5 text-xs text-slate-700 bg-canvas p-3 rounded-2xl border border-borderSoft">
+                  <span class="text-tealPrimary font-bold">🛡️</span>
+                  <span>${t}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-sm text-slate-800">Smart Home Ventilation Timeline (24 Hours)</h3>
+                <p class="text-xs text-slate-500">Accounts for Almaty’s 75-minute outdoor-to-indoor PM2.5 infiltration lag</p>
+              </div>
+              <button onclick="toggleVentAlert()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${
+                state.ventilationAlertOn ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-500' : 'bg-canvas border-borderSoft text-slate-500'
+              }">
+                <span>${state.ventilationAlertOn ? '🔔 Push Alert: ON' : '🔕 Push Alert: OFF'}</span>
+              </button>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden flex h-11 text-[10px] font-bold text-white shadow-inner">
+              <div class="bg-red-500/90 flex items-center justify-center px-2 text-center" style="width:48%">
+                SEAL WINDOWS (13:00–23:00 • 148→56 AQI+)
+              </div>
+              <div class="bg-emerald-600 flex items-center justify-center px-2 text-center" style="width:38%">
+                SAFE VENTILATION (01:00–10:00 • 35–46 AQI+ • 14 km/h)
+              </div>
+              <div class="bg-amber-500 flex items-center justify-center px-1 text-center" style="width:14%">
+                MOD
+              </div>
+            </div>
+            <div class="flex justify-between text-[10px] text-slate-400 font-medium px-1">
+              <span>13:00 Today</span><span>18:00</span><span>00:00</span><span>06:00 (Wind 14 km/h)</span><span>12:00 Tomorrow</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-sm text-slate-800">Clean-Air &amp; Low-Traffic Commute Planner</h3>
+                <p class="text-xs text-slate-500">Addresses Almaty’s #1 citizen pain point: 73% traffic congestion &amp; +7 min commute delays</p>
+              </div>
+              <span class="text-[11px] font-semibold text-tealPrimary">Satbayev Univ. → Bostandyk Home</span>
+            </div>
+
+            <div class="adaptive-grid-2 grid grid-cols-1 md:grid-cols-2 gap-3">
+              <button onclick="selectRoute('standard')" class="text-left p-4 rounded-2xl border transition ${
+                state.selectedRoute === 'standard' ? 'border-red-500 bg-red-500/10 ring-2 ring-red-500/20' : 'border-borderSoft bg-canvas'
+              }">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-red-500">Standard Car — Abai Ave</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/15 text-red-500">155 AQI+</span>
+                </div>
+                <p class="font-display font-extrabold text-lg text-slate-800">42 min <span class="text-xs font-normal text-slate-500">(Heavy Jam)</span></p>
+                <p class="text-[11px] text-slate-500 mt-1">High tailpipe exhaust exposure + congestion stress peak.</p>
+              </button>
+
+              <button onclick="selectRoute('clean')" class="text-left p-4 rounded-2xl border transition ${
+                state.selectedRoute === 'clean' ? 'border-emerald-500 bg-emerald-500/10 ring-2 ring-emerald-500/20' : 'border-borderSoft bg-canvas'
+              }">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-bold text-emerald-500">✨ Recommended: Metro + Tree-Lined Walk</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500">−44% PM2.5</span>
+                </div>
+                <p class="font-display font-extrabold text-lg text-tealPrimary">24 min <span class="text-xs font-normal text-slate-500">(Saves 18 min)</span></p>
+                <p class="text-[11px] text-slate-600 mt-1">Baikonur → Alatau Metro + upper green-corridor walk; avoids Abai gridlock.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectFamily(key) { state.selectedFamily = key; renderActiveScreen(); }
+    function toggleVentAlert() {
+      state.ventilationAlertOn = !state.ventilationAlertOn;
+      renderActiveScreen();
+      showToast(state.ventilationAlertOn ? 'Alert set for 01:00–10:00 clean window' : 'Ventilation push alert paused');
+    }
+    function selectRoute(r) { state.selectedRoute = r; renderActiveScreen(); }
+
+    /* =====================================================================
+       14. SCREEN 08: HABITS & COMMUNITY (GAMIFIED HLS / ЗОЖ & SCREENING HUB)
+       ===================================================================== */
+    function renderScreen08() {
+      const ru = state.lang === 'ru';
+      const earnedPts = state.habits.filter(h => h.done).reduce((sum, h) => sum + h.pts, 0);
+      const totalPts = state.habits.reduce((sum, h) => sum + h.pts, 0);
+      const pct = Math.round((earnedPts / totalPts) * 100);
+      const participants = state.joinedChallenge ? 1421 : 1420;
+
+      const perks = [
+        { id: 'invivo', title: '15% Off Winter Vitamin D & Ferritin Panel', partner: 'Invivo / Olymp Labs Almaty', cost: '150 pts' },
+        { id: 'tour', title: '2,500 KZT Voucher for Mountain Eco-Tour', partner: 'Qamqor Go Partners', cost: '200 pts' },
+        { id: 'pharmacy', title: '10% Off N95 Masks & HEPA Filters', partner: 'Europharma Almaty', cost: '100 pts' }
+      ];
+
+      return `
+        <div class="adaptive-pad p-6 space-y-5 screen-animate">
+          <div class="bg-gradient-to-r from-tealPrimary to-[#157A6E] rounded-3xl p-5 text-white shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold uppercase tracking-wider">Kazakhstan Public Health Movement</span>
+              <h2 class="font-display font-extrabold text-xl mt-1">Qamqor Habits &amp; Community (ЗОЖ)</h2>
+              <p class="text-xs text-emerald-100 mt-1">Join Almaty’s Healthy Lifestyle Movement — lifting Kazakhstan’s HLS adoption beyond 35.7%</p>
+            </div>
+            <div class="bg-white/15 backdrop-blur-xs border border-white/20 rounded-2xl px-4 py-2.5 text-center">
+              <p class="font-display font-extrabold text-2xl">🔥 7 Days</p>
+              <p class="text-[10px] text-emerald-100">Active Streak • ${earnedPts} / ${totalPts} pts today</p>
+            </div>
+          </div>
+
+          <div class="adaptive-grid-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-sm text-slate-800">${ru ? 'Ежедневные микро-привычки' : 'Daily Preventive Micro-Habits'}</h3>
+                <span class="text-xs font-extrabold text-tealPrimary">${pct}%</span>
+              </div>
+              <div class="h-2 bg-canvas rounded-full overflow-hidden border border-borderSoft">
+                <div class="h-full bg-tealPrimary rounded-full transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+              <div class="space-y-2 pt-1">
+                ${state.habits.map(h => `
+                  <button onclick="toggleHabit('${h.id}')" class="w-full text-left p-3 rounded-2xl border flex items-center justify-between gap-3 transition ${
+                    h.done ? 'bg-mintSoft/60 border-tealPrimary/30' : 'bg-canvas border-borderSoft hover:border-tealPrimary/40'
+                  }">
+                    <div class="flex items-center gap-3">
+                      <span class="w-5 h-5 rounded-lg flex items-center justify-center text-xs font-bold border ${
+                        h.done ? 'bg-tealPrimary text-white border-tealPrimary' : 'bg-white border-slate-400 text-transparent'
+                      }">✓</span>
+                      <span class="text-xs font-medium ${h.done ? 'line-through text-slate-500' : 'text-slate-800'}">${h.label}</span>
+                    </div>
+                    <span class="text-[11px] font-bold ${h.done ? 'text-tealPrimary' : 'text-slate-400'}">+${h.pts} pts</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="font-display font-bold text-sm text-slate-800">OSMS Preventive Screening Calendar</h3>
+                  <p class="text-[11px] text-slate-500">Expanded eligibility up to age 76 (MinHealth RK 2026)</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">Free OSMS</span>
+              </div>
+              <div class="space-y-2.5">
+                ${state.screenings.map(sc => `
+                  <div class="p-3.5 rounded-2xl bg-canvas border border-borderSoft flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-display font-bold text-xs text-slate-800">${sc.name}</p>
+                      <p class="text-[11px] text-slate-500 mt-0.5">${sc.desc}</p>
+                      <span class="inline-block mt-1 text-[10px] font-semibold text-tealPrimary">${sc.due}</span>
+                    </div>
+                    <button onclick="toggleScreeningRemind('${sc.id}')" class="shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold border transition ${
+                      sc.remind ? 'bg-tealPrimary text-white border-tealPrimary' : 'bg-white text-slate-500 border-borderSoft'
+                    }">${sc.remind ? '🔔 On' : 'Remind'}</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="adaptive-grid-2 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-bold uppercase text-amber-500">Almaty City Challenge</span>
+                  <h3 class="font-display font-bold text-sm text-slate-800 mt-0.5">Satbayev University Clean-Air Steps</h3>
+                  <p class="text-xs text-slate-500">${participants.toLocaleString()} participants • Walk in clean windows or Medeu</p>
+                </div>
+                <button onclick="toggleChallenge()" class="px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0 ${
+                  state.joinedChallenge ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30' : 'bg-tealPrimary text-white hover:bg-tealHover'
+                }">${state.joinedChallenge ? '✓ Joined' : 'Join Challenge'}</button>
+              </div>
+              <div class="space-y-1.5 text-xs">
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25">
+                  <span class="font-semibold text-slate-800">🥇 1. Satbayev Robotics Club</span>
+                  <span class="font-bold text-amber-500">68,400 steps</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-canvas border border-borderSoft">
+                  <span class="font-semibold text-slate-800">🥈 2. Medeu Foothill Runners</span>
+                  <span class="font-bold text-slate-600">61,200 steps</span>
+                </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl ${state.joinedChallenge ? 'bg-mintSoft border border-tealPrimary/30' : 'bg-canvas border border-borderSoft'}">
+                  <span class="font-semibold text-tealPrimary">${state.joinedChallenge ? `✨ 14. ${state.user.name} (You — UI/UX Team)` : '🥉 3. Bostandyk Eco-Walkers'}</span>
+                  <span class="font-bold text-tealPrimary">${state.joinedChallenge ? '12,450 steps' : '54,900 steps'}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border border-borderSoft shadow-xs space-y-3">
+              <h3 class="font-display font-bold text-sm text-slate-800">Qamqor Partner Rewards</h3>
+              <div class="space-y-2.5">
+                ${perks.map(pk => {
+                  const claimed = state.claimedPerks[pk.id];
+                  return `
+                    <div class="p-3 rounded-2xl bg-canvas border border-borderSoft flex items-center justify-between gap-2">
+                      <div>
+                        <p class="font-display font-bold text-xs text-slate-800">${pk.title}</p>
+                        <p class="text-[11px] text-slate-500">${pk.partner} • <strong>${pk.cost}</strong></p>
+                      </div>
+                      <button onclick="claimPerk('${pk.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold transition ${
+                        claimed ? 'bg-emerald-500/20 text-emerald-500' : 'bg-white border border-tealPrimary/30 text-tealPrimary hover:bg-tealPrimary hover:text-white'
+                      }">${claimed ? 'QAMQOR26 ✓' : 'Redeem'}</button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleHabit(id) {
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      h.done = !h.done;
+      renderActiveScreen();
+      if (h.done) showToast(`+${h.pts} HLS points earned!`);
+    }
+    function toggleScreeningRemind(id) {
+      const sc = state.screenings.find(x => x.id === id);
+      if (!sc) return;
+      sc.remind = !sc.remind;
+      renderActiveScreen();
+      showToast(sc.remind ? 'OSMS screening reminder active' : 'Reminder muted');
+    }
+    function toggleChallenge() {
+      state.joinedChallenge = !state.joinedChallenge;
+      renderActiveScreen();
+      showToast(state.joinedChallenge ? 'Joined Satbayev Clean-Air Steps Challenge!' : 'Left challenge');
+    }
+    function claimPerk(id) {
+      state.claimedPerks[id] = true;
+      renderActiveScreen();
+      showToast('Reward code QAMQOR26 unlocked!');
+    }
+
+    /* =====================================================================
+       15. MAIN RENDER DISPATCHER & INITIALIZATION
+       ===================================================================== */
+    function renderActiveScreen() {
+      const container = document.getElementById('screen-content');
+      try {
+        switch (state.screen) {
+          case 1: container.innerHTML = renderScreen01(); break;
+          case 2: container.innerHTML = renderScreen02(); break;
+          case 3: container.innerHTML = renderScreen03(); break;
+          case 4: container.innerHTML = renderScreen04(); break;
+          case 5: container.innerHTML = renderScreen05(); break;
+          case 6: container.innerHTML = renderScreen06(); break;
+          case 7: container.innerHTML = renderScreen07(); break;
+          case 8: container.innerHTML = renderScreen08(); break;
+          default: container.innerHTML = renderScreen01();
+        }
+      } catch (err) {
+        container.innerHTML = `<div class="p-6 text-sm text-red-600">Render error: ${err.message}</div>`;
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateAuthHeaderUI();
+      renderSidebar();
+      renderActiveScreen();
+    });
+  </script>
+</body>
+</html>
